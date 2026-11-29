@@ -303,6 +303,7 @@ body{padding-bottom:84px}
   <details data-faq><summary>Et si j'ai beaucoup d'appels ?</summary><p>100 minutes de standard et 100 SMS sont inclus chaque mois. Au-delà, vos clients reçoivent un SMS au lieu du standard. Le service n'est jamais coupé et rien n'est facturé en plus par nous. Seul votre opérateur peut facturer le renvoi d'appel, selon votre forfait.</p></details>
   <details data-faq><summary>Je garde mon logiciel de devis ?</summary><p>Oui. Envoyez-nous vos devis Obat en PDF, ou prenez un devis papier en photo : il est suivi et relancé comme les autres.</p></details>
   <details data-faq><summary>Vous me vendez des contacts ?</summary><p>Non. Vos clients vous écrivent sur votre page ou vous appellent. Leurs demandes ne sont qu'à vous, jamais revendues.</p></details>
+  <details data-faq><summary>Et si ça ne me convient pas&nbsp;?</summary><p>Premier mois remboursé si vous arrêtez dans les 30 jours qui suivent votre premier paiement, sur simple demande dans « Mon compte », sans vous justifier. Une fois par entreprise.</p></details>
   <details data-faq><summary>Comment j'arrête ?</summary><p>Depuis « Mon compte », sans frais ni justification. Pendant l'essai, l'arrêt est immédiat. Après, il prend effet à la fin du mois payé.</p></details>
   <details data-faq><summary>Que deviennent mes données ?</summary><p>Elles servent seulement à votre service : jamais vendues, jamais utilisées pour de la publicité. Le détail est dans la page Confidentialité, en bas de page.</p></details>
 </div></div></section>
@@ -334,7 +335,7 @@ body{padding-bottom:84px}
 <script src="/cta.js"></script>
 <script>
 /* Promesses pas encore décidées par Abdellah : rien ne s'affiche tant que le drapeau est à false. */
-var A_CONFIRMER = { rembourse: false, humain30: false };
+var A_CONFIRMER = { rembourse: true, humain30: false }; // rembourse : décidé par Abdellah le 29/11 (CGV v4, art. 13)
 (function () {
   Object.keys(A_CONFIRMER).forEach(function (k) {
     document.querySelectorAll('[data-confirmer="' + k + '"]').forEach(function (e) { e.hidden = !A_CONFIRMER[k]; });
