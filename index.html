@@ -10,7 +10,7 @@
 <!-- BROUILLON L6 (29/11/2026) : ne pas publier. À la mise en ligne, retirer la ligne « robots noindex » ci-dessous. -->
 <meta name="robots" content="noindex">
 <title>Bras Droit IA : votre bras droit qui ne laisse filer aucun client</title>
-<meta name="description" content="Pour les artisans seuls. Quand vous ne décrochez pas, votre client reçoit un SMS et vous laisse sa demande. Devis dicté, relancé, payé. 14 jours gratuits sans carte, puis 49 € HT par mois (39 € HT pour les 30 premiers).">
+<meta name="description" content="Pour les artisans seuls. Quand vous ne décrochez pas, votre client reçoit un SMS et vous laisse sa demande. Devis dicté, relancé, payé. 14 jours gratuits sans carte, puis 49 € HT par mois (58,80 € TTC), 39 € HT pendant 12 mois pour les 30 premiers.">
 <meta property="og:title" content="Votre bras droit qui ne laisse filer aucun client">
 <meta property="og:description" content="Le client que vous ne pouvez pas prendre reçoit un SMS et vous laisse sa demande. Vous gardez votre numéro. 14 jours gratuits sans carte.">
 <meta property="og:image" content="https://brasdroitia.com/og.jpg">
@@ -135,6 +135,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
 /* Barre du bas sur téléphone */
 .barre{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,248,239,.96);border-top:1px solid var(--grisclair);z-index:20;transform:translateY(110%);transition:transform .25s}
 .barre.vue{transform:none}
+body{padding-bottom:84px}
 @media (min-width:760px){
   .hero{grid-template-columns:1.1fr .9fr;align-items:center;padding-top:44px;padding-bottom:64px}
   .hero h1{font-size:48px}
@@ -145,6 +146,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
   .col-droite{display:grid;gap:16px}
   .col-droite .rassure{margin-top:0}
   .barre{display:none}
+  body{padding-bottom:0}
   section{padding:72px 0}
 }
 @media (min-width:1100px){.journee{grid-template-columns:repeat(4,1fr)}}
@@ -166,7 +168,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
     <h1>Votre bras droit qui ne laisse filer <em>aucun client</em></h1>
     <p class="chapo">Une appli sur votre téléphone. Le client que vous ne pouvez pas prendre reçoit un SMS et vous laisse sa demande.</p>
     <a class="btn" href="#prix" data-essai data-cta="haut">Essayer 14 jours gratuits</a>
-    <p class="sous-btn">Vous gardez votre numéro · dès <span class="nw">39 € HT</span> par mois</p>
+    <p class="sous-btn">Vous gardez votre numéro · <span class="nw">49 € HT</span>/mois (<span class="nw">58,80 € TTC</span>), <span class="nw">39 € HT</span> pour les 30 premiers</p>
   </div>
   <div class="fil" aria-label="Exemple : une cliente récupérée">
     <ol>
@@ -198,7 +200,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
       <p>Vous parlez 1 minute. Il fait un devis à votre nom et le relance pour vous.</p></div>
     <div class="moment"><h3>Chantier signé, payé, noté</h3>
       <div class="carte"><span class="etq ok">Gagné</span> <b class="nw">1 290 €</b><br>avis Google demandé</div>
-      <p>Il rappelle la facture si besoin, puis demande l'avis au bon moment.</p></div>
+      <p>Il vous prépare le rappel de facture si besoin, puis la demande d'avis au bon moment.</p></div>
   </div>
   <p style="margin-top:24px"><a class="btn btn-bleu" href="#preuves" data-suivi="journee_suite">Pourquoi ça marche</a></p>
 </div></section>
@@ -215,8 +217,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
       <span class="src">Source : CAPEB, baromètre ArtiSanté, juin 2025</span>
     </div>
     <div class="preuve" style="background:var(--creme)">
-      <div class="chiffre">0</div>
-      <h3>contact revendu à un autre artisan</h3>
+      <h3 style="margin-top:0">À vous seul : aucun contact revendu</h3>
       <p>Les plateformes revendent le même contact à plusieurs artisans. Ici, vos clients ne sont qu'à vous.</p>
       <span class="src">1er reproche dans les avis d'artisans sur les plateformes (Trustpilot)</span>
     </div>
@@ -251,7 +252,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
         <li>Standard IA quand vous ne décrochez pas : il s'annonce comme une IA et prend la demande</li>
         <li>Appel manqué : votre client reçoit un SMS avec votre page</li>
         <li>« C'est urgent » : il essaie de vous passer l'appel</li>
-        <li>Rendez-vous dans votre agenda, SMS au client la veille</li>
+        <li>Rendez-vous proposés, SMS au client la veille</li>
         <li>100 minutes de standard et 100 SMS par mois ; au-delà, SMS au lieu du standard, rien à payer en plus</li>
         <li class="grp">Les demandes</li>
         <li>Votre page à votre nom, son QR code et son partage sur WhatsApp, Facebook, Instagram</li>
@@ -272,6 +273,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
       <div class="prix"><strong>0 €</strong><span class="per">par mois</span></div>
       <ul class="inclus">
         <li>Votre page et son QR code, avec la mention « avec Bras Droit IA »</li>
+        <li>Une assistante écrite qui répond à vos clients</li>
         <li>5 demandes de clients par mois</li>
         <li>5 relances de devis par mois</li>
       </ul>
@@ -281,8 +283,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
   <p class="tva">Si vous êtes en franchise de TVA, vous payez le prix TTC.</p>
   <div class="rassure">
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg>Gardez votre logiciel de devis</div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Prix bloqué, aucune option payante</div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Sans engagement, arrêt en 2 touches</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Aucune option payante, aucun supplément</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Sans engagement, arrêt depuis Mon compte</div>
     <div data-confirmer="humain30" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Un humain vous rappelle sous 30 min</div>
   </div>
     </div>
@@ -295,12 +297,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
   <p class="intro">Les réponses courtes. Le détail est dans les conditions générales, en bas de page.</p>
   <details data-faq><summary>Je garde mon numéro ?</summary><p>Oui. Vos clients appellent toujours votre numéro. Quand vous ne décrochez pas, votre téléphone renvoie l'appel vers votre standard. On vous montre le réglage, il prend 2 minutes.</p></details>
   <details data-faq><summary>C'est une IA qui parle à mes clients ?</summary><p>Oui, et elle le dit dès le début de l'appel. Elle prend la demande. C'est vous qui rappelez et qui décidez.</p></details>
-  <details data-faq><summary>Et si c'est une urgence ?</summary><p>Si le client dit « c'est urgent », elle essaie de vous passer l'appel. S'il signale un danger (gaz, feu, électricité), elle lui lit la consigne de sécurité officielle et vous prévient tout de suite par SMS.</p></details>
+  <details data-faq><summary>Et si c'est une urgence ?</summary><p>Si le client dit « c'est urgent », elle essaie de vous passer l'appel. S'il signale un danger (gaz, feu, électricité), elle lui lit la consigne de sécurité officielle, raccroche sans vous passer l'appel, et vous prévient tout de suite.</p></details>
   <details data-faq><summary>Que se passe-t-il après les&nbsp;14&nbsp;jours ?</summary><p>Rien n'est prélevé sans votre carte. Sans carte, vous passez à la Page gratuite. Avec votre carte, vous continuez avec Le Bras Droit.</p></details>
-  <details data-faq><summary>Et si j'ai beaucoup d'appels ?</summary><p>100 minutes de standard et 100 SMS sont inclus chaque mois. Au-delà, vos clients reçoivent un SMS au lieu du standard. Le service n'est jamais coupé et rien n'est facturé en plus.</p></details>
+  <details data-faq><summary>Et si j'ai beaucoup d'appels ?</summary><p>100 minutes de standard et 100 SMS sont inclus chaque mois. Au-delà, vos clients reçoivent un SMS au lieu du standard. Le service n'est jamais coupé et rien n'est facturé en plus par nous. Seul votre opérateur peut facturer le renvoi d'appel, selon votre forfait.</p></details>
   <details data-faq><summary>Je garde mon logiciel de devis ?</summary><p>Oui. Envoyez-nous vos devis Obat en PDF, ou prenez un devis papier en photo : il est suivi et relancé comme les autres.</p></details>
   <details data-faq><summary>Vous me vendez des contacts ?</summary><p>Non. Vos clients vous écrivent sur votre page ou vous appellent. Leurs demandes ne sont qu'à vous, jamais revendues.</p></details>
-  <details data-faq><summary>Comment j'arrête ?</summary><p>Dans « Mon compte », en 2 touches, sans frais ni justification. Pendant l'essai, l'arrêt est immédiat. Après, il prend effet à la fin du mois payé.</p></details>
+  <details data-faq><summary>Comment j'arrête ?</summary><p>Depuis « Mon compte », sans frais ni justification. Pendant l'essai, l'arrêt est immédiat. Après, il prend effet à la fin du mois payé.</p></details>
   <details data-faq><summary>Que deviennent mes données ?</summary><p>Elles servent seulement à votre service : jamais vendues, jamais utilisées pour de la publicité. Le détail est dans la page Confidentialité, en bas de page.</p></details>
 </div></div></section>
 
