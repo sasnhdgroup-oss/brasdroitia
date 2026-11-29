@@ -79,7 +79,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 /* D2 : la journée */
 .journee{display:grid;gap:14px;counter-reset:m}
 .moment{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--grisclair);display:grid;gap:10px}
-.moment h3{font-size:19px;line-height:1.25;font-weight:800;display:flex;gap:10px;align-items:baseline}
+.moment h3{text-wrap:balance;font-size:19px;line-height:1.25;font-weight:800;display:flex;gap:10px;align-items:baseline}
 .moment h3::before{counter-increment:m;content:counter(m);flex:0 0 32px;height:32px;border-radius:50%;background:var(--outremer);color:#fff;display:grid;place-items:center;font-size:16px}
 .carte{background:var(--ciel);border-radius:12px;padding:12px 14px;font-size:16px}
 .carte .q{font-style:italic}
@@ -91,7 +91,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .preuve{background:#fff;border-radius:18px;padding:20px;border:1px solid var(--grisclair)}
 .preuve .chiffre{font:800 44px/1 var(--titre);color:var(--outremer)}
 .preuve h3{font-size:20px;font-weight:800;margin:6px 0}
-.preuve .src{display:block;margin-top:10px;font-size:14px;color:var(--gris)}
+.preuve .src{display:block;margin-top:10px;font-size:14px;color:#4D5468}
 .devis{background:#fff;border:1px solid var(--grisclair);border-radius:10px;padding:14px;font-size:14px;margin-top:10px;box-shadow:0 6px 16px rgba(20,32,74,.08)}
 .devis .ent{font:800 15px/1.2 var(--titre);color:var(--nuit)}
 .devis .ent small{display:block;font:400 12px/1.3 var(--texte);color:var(--gris);margin-top:2px}
@@ -105,7 +105,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .offre h3{font-size:22px;font-weight:800}
 .prix{display:flex;align-items:baseline;gap:6px;margin:8px 0 2px;flex-wrap:wrap}
 .prix{gap:4px 14px}
-.prix strong{font:800 30px/1.1 var(--titre)}
+.prix strong{font:800 30px/1.1 var(--titre);white-space:nowrap}
+.prix strong small{font-size:16px;font-weight:700;color:var(--gris)}
 .prix .per{flex-basis:100%;font:700 16px/1.2 var(--titre);color:var(--gris)}
 .fondateur{background:#FFF1E8;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
 .fondateur b{font-family:var(--titre)}
@@ -120,14 +121,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;min-h
 .tva{font-size:14px;color:var(--gris);margin-top:8px}
 /* FAQ */
 .faq details{background:#fff;border-radius:14px;border:1px solid var(--grisclair);margin-bottom:10px}
-.faq summary{cursor:pointer;list-style:none;min-height:56px;padding:14px 48px 14px 16px;font:700 17px/1.3 var(--titre);position:relative;display:flex;align-items:center}
+.faq summary{text-wrap:balance;cursor:pointer;list-style:none;min-height:56px;padding:14px 48px 14px 16px;font:700 17px/1.3 var(--titre);position:relative;display:flex;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--outremer)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 16px 16px;color:var(--gris)}
 .fin{background:var(--nuit);color:#fff;text-align:center}
 .fin h2{color:#fff}
-.fin .sous-btn{color:#C9D1EE}
+.fin .sous-btn{color:#E3E8F8}
 footer{background:#0D1530;color:#B9C0D4;padding:28px 0;font-size:14px}
 footer .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
@@ -141,7 +142,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
   .journee{grid-template-columns:repeat(2,1fr)}
   .preuves{grid-template-columns:repeat(3,1fr)}
   .offres{grid-template-columns:1.2fr .8fr}
-  .rassure{grid-template-columns:repeat(3,1fr)}
+  .col-droite{display:grid;gap:16px}
+  .col-droite .rassure{margin-top:0}
   .barre{display:none}
   section{padding:72px 0}
 }
@@ -191,7 +193,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
     <div class="moment"><h3>La demande arrive, triée</h3>
       <div class="carte"><b>Mme Leroy</b> · chaudière en panne<br><span class="etq">Urgent</span> photo jointe · Chartres</div>
       <p>Vous savez quoi faire d'un coup d'œil, sans rappeler pour comprendre.</p></div>
-    <div class="moment"><h3>Vous dictez le devis, il le relance</h3>
+    <div class="moment"><h3>Vous dictez le&nbsp;devis, il le relance</h3>
       <div class="carte"><b>Devis Leroy</b> · <span class="nw">1 290 € HT</span><br>relancé 3 jours après</div>
       <p>Vous parlez 1 minute. Il fait un devis à votre nom et le relance pour vous.</p></div>
     <div class="moment"><h3>Chantier signé, payé, noté</h3>
@@ -242,7 +244,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
     <div class="offre reco">
       <span class="badge">Conseillé</span>
       <h3>Le Bras Droit</h3>
-      <div class="prix"><strong>49 € HT</strong><strong>58,80 € TTC</strong><span class="per">par mois</span></div>
+      <div class="prix"><strong>49 € HT</strong><strong><small>soit</small> 58,80 € TTC</strong><span class="per">par mois</span></div>
       <div class="fondateur"><b>Prix fondateur : 39 € HT/mois (46,80 € TTC) pendant 12 mois</b>, réservé aux 30 premiers abonnés qui enregistrent leur carte et dont l'essai a commencé au plus tard le 28 février 2027. Ensuite 49 € HT/mois (58,80 € TTC), tarif standard.</div>
       <ul class="inclus">
         <li class="grp">Le téléphone</li>
@@ -264,6 +266,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
       <a class="btn btn-large" href="#prix" data-essai data-cta="prix">Essayer 14 jours gratuits</a>
       <p class="sous-btn">14 jours gratuits sans carte<span data-confirmer="rembourse" hidden> · 1er mois remboursé</span> · un service de SCALINEA, société française</p>
     </div>
+    <div class="col-droite">
     <div class="offre">
       <h3>Page gratuite</h3>
       <div class="prix"><strong>0 €</strong><span class="per">par mois</span></div>
@@ -275,30 +278,31 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:
       <p class="note" style="margin-top:0">Au-delà de 5 demandes, votre page affiche votre téléphone jusqu'au 1er du mois suivant.</p>
       <p class="note">Sans standard IA ni SMS. Après les 14 jours, sans carte, vous passez ici automatiquement.</p>
     </div>
-  </div>
   <p class="tva">Si vous êtes en franchise de TVA, vous payez le prix TTC.</p>
   <div class="rassure">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg>Gardez votre logiciel de devis (Obat…)</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg>Gardez votre logiciel de devis</div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Prix bloqué, aucune option payante</div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Sans engagement, arrêt en 2 touches</div>
     <div data-confirmer="humain30" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Un humain vous rappelle sous 30 min</div>
   </div>
+    </div>
+  </div>
 </div></section>
 
 <!-- FAQ, conforme aux CGV v4 -->
-<section id="questions" class="faq" style="background:#fff"><div class="wrap" style="max-width:760px">
+<section id="questions" class="faq" style="background:#fff"><div class="wrap"><div style="max-width:760px">
   <h2>Vos questions</h2>
   <p class="intro">Les réponses courtes. Le détail est dans les conditions générales, en bas de page.</p>
   <details data-faq><summary>Je garde mon numéro ?</summary><p>Oui. Vos clients appellent toujours votre numéro. Quand vous ne décrochez pas, votre téléphone renvoie l'appel vers votre standard. On vous montre le réglage, il prend 2 minutes.</p></details>
   <details data-faq><summary>C'est une IA qui parle à mes clients ?</summary><p>Oui, et elle le dit dès le début de l'appel. Elle prend la demande. C'est vous qui rappelez et qui décidez.</p></details>
   <details data-faq><summary>Et si c'est une urgence ?</summary><p>Si le client dit « c'est urgent », elle essaie de vous passer l'appel. S'il signale un danger (gaz, feu, électricité), elle lui lit la consigne de sécurité officielle et vous prévient tout de suite par SMS.</p></details>
-  <details data-faq><summary>Que se passe-t-il après les 14 jours ?</summary><p>Rien n'est prélevé sans votre carte. Sans carte, vous passez à la Page gratuite. Avec votre carte, vous continuez avec Le Bras Droit.</p></details>
+  <details data-faq><summary>Que se passe-t-il après les&nbsp;14&nbsp;jours ?</summary><p>Rien n'est prélevé sans votre carte. Sans carte, vous passez à la Page gratuite. Avec votre carte, vous continuez avec Le Bras Droit.</p></details>
   <details data-faq><summary>Et si j'ai beaucoup d'appels ?</summary><p>100 minutes de standard et 100 SMS sont inclus chaque mois. Au-delà, vos clients reçoivent un SMS au lieu du standard. Le service n'est jamais coupé et rien n'est facturé en plus.</p></details>
   <details data-faq><summary>Je garde mon logiciel de devis ?</summary><p>Oui. Envoyez-nous vos devis Obat en PDF, ou prenez un devis papier en photo : il est suivi et relancé comme les autres.</p></details>
   <details data-faq><summary>Vous me vendez des contacts ?</summary><p>Non. Vos clients vous écrivent sur votre page ou vous appellent. Leurs demandes ne sont qu'à vous, jamais revendues.</p></details>
   <details data-faq><summary>Comment j'arrête ?</summary><p>Dans « Mon compte », en 2 touches, sans frais ni justification. Pendant l'essai, l'arrêt est immédiat. Après, il prend effet à la fin du mois payé.</p></details>
   <details data-faq><summary>Que deviennent mes données ?</summary><p>Elles servent seulement à votre service : jamais vendues, jamais utilisées pour de la publicité. Le détail est dans la page Confidentialité, en bas de page.</p></details>
-</div></section>
+</div></div></section>
 
 <section class="fin"><div class="wrap">
   <h2>Le prochain client qui appelle, vous le gardez</h2>
