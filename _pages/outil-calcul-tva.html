@@ -60,6 +60,7 @@
     if(!rep.type) return 'type';
     if(rep.type==='constr') return null;
     if(rep.type==='amelio' && !rep.chaud) return 'chaud';
+    if(rep.chaud==='oui') return null;
     if(!rep.fourn) return 'fourn';
     return null;
   }
