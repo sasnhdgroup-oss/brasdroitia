@@ -951,3 +951,10 @@
   to = "/guides/relancer-un-devis/"
   status = 301
   force = true
+
+# Téléphone du service non ouvert (décision de Pilotage 2 du 10/12/2026) : la page du SMS d'appel manqué est retirée ; copie en réserve dans nhd-qg.
+[[redirects]]
+  from = "/sms-appel-manque/*"
+  to = "/ne-plus-rater-appels/"
+  status = 301
+  force = true
