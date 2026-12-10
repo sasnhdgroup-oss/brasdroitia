@@ -212,3 +212,7 @@ main,section,.wrap{min-width:0}
 .lien-simple{display:inline-flex;align-items:center;min-height:48px;color:var(--bleu);font-size:16px;text-decoration:underline}
 .pied a[href^="mailto:"]{word-break:keep-all}
 .piliers li a,.carte ul li a{display:inline-flex;align-items:center;min-height:44px}
+/* Relecture UX du guide facture électronique (10/12) */
+.entete .btn{min-height:48px}
+@media(max-width:760px){.entete{position:static}h1{font-size:28px;line-height:1.15}.accroche h1{font-size:31px}}
+.sources ol{padding-left:2.4em}
