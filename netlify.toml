@@ -977,3 +977,16 @@
   to = "/guides/relancer-un-devis/"
   status = 301
   force = true
+
+# Ancien guide fiche Google (tous commerces) remplacé par le guide pour artisans (10/12/2026).
+[[redirects]]
+  from = "/guides/fiche-google-business-profile/*"
+  to = "/guides/fiche-google-artisan/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/fiche-google-business-profile"
+  to = "/guides/fiche-google-artisan/"
+  status = 301
+  force = true
