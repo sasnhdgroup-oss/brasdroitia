@@ -1,0 +1,157 @@
+/* Site brasdroitia.com, charte « Apple » (décision d'Abdellah du 10/12/2026, fiche H9) : mêmes valeurs que l'appli (src/charte.js).
+   Fond #F5F5F7, cartes blanches, texte #1D1D1F / #515154, un seul bleu #0071E3, police du système, aucun texte sous 14 px. */
+:root{--fond:#F5F5F7;--fond2:#E8E8ED;--carte:#FFFFFF;--texte:#1D1D1F;--doux:#515154;--bleu:#0071E3;--bleu-fonce:#0058B9;--bleu-pale:#E8F1FC;--ligne:#D2D2D7;--erreur:#B42318;--r:20px;--rb:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fond);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--bleu)}
+img{max-width:100%;height:auto}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.etroit{max-width:760px}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
+
+/* En-tête */
+.entete{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--ligne)}
+.entete .wrap{display:flex;align-items:center;gap:8px 18px;min-height:60px;flex-wrap:wrap}
+.marque{display:inline-flex;align-items:center;min-height:48px;font-weight:600;font-size:19px;letter-spacing:-.01em;color:var(--texte);text-decoration:none;margin-right:auto}
+.menu{display:flex;gap:2px 18px;align-items:center;flex-wrap:wrap}
+.menu a{display:inline-flex;align-items:center;min-height:48px;color:var(--texte);text-decoration:none;font-size:15px}
+.menu a:hover,.menu a[aria-current=page]{color:var(--bleu)}
+.entete .btn{width:auto;min-height:44px;font-size:15px;padding:8px 16px;border-radius:999px}
+@media(max-width:760px){.menu{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:0 18px;padding-bottom:2px;-webkit-overflow-scrolling:touch}.menu a{white-space:nowrap}}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border:0;border-radius:var(--rb);background:var(--bleu);color:#fff;font:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--bleu-fonce)}
+.btn.second{background:var(--carte);color:var(--bleu);border:1px solid var(--ligne)}
+.btn.second:hover{background:var(--bleu-pale)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:560px){.actions .btn{width:100%}}
+
+/* Titres et textes */
+h1{font-size:40px;line-height:1.08;font-weight:700;letter-spacing:-.025em;margin:6px 0 12px}
+h2{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+@media(min-width:760px){h1{font-size:56px}h2{font-size:34px}}
+.sur{font-size:15px;font-weight:600;color:var(--doux)}
+.chapo{font-size:20px;line-height:1.4;color:var(--doux);max-width:720px}
+.definition{background:var(--carte);border-radius:var(--r);padding:18px 20px;margin:20px 0 0;font-size:17px;max-width:760px}
+.definition b{font-weight:600}
+.maj{font-size:14px;color:var(--doux);margin-top:12px}
+.fil{font-size:14px;color:var(--doux);padding-top:14px}
+.fil a{color:var(--doux);display:inline-flex;align-items:center;min-height:44px}
+.fil span[aria-hidden]{margin:0 6px}
+
+/* Sections */
+.haut{padding:26px 0 8px}
+@media(min-width:760px){.haut{padding:52px 0 16px}}
+.bloc{padding:30px 0}
+@media(min-width:760px){.bloc{padding:44px 0}}
+.bloc>.wrap>p,.texte p{max-width:760px;margin:0 0 14px}
+.texte h2{margin-top:34px}
+.texte h3{margin-top:22px}
+.texte ul,.texte ol{max-width:760px;margin:0 0 14px;padding-left:22px}
+.texte li{margin-bottom:6px}
+.intro{color:var(--doux);max-width:760px;margin-bottom:18px}
+
+/* Cartes */
+.cartes{display:grid;gap:14px;margin-top:16px}
+@media(min-width:760px){.cartes{grid-template-columns:repeat(2,minmax(0,1fr))}.cartes.trois{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.carte{background:var(--carte);border-radius:var(--r);padding:20px;min-width:0}
+.carte p{color:var(--doux);margin:0}
+a.carte{display:block;text-decoration:none;color:var(--texte);transition:transform .15s}
+a.carte:hover{transform:translateY(-2px)}
+a.carte h3{color:var(--texte)}
+a.carte .suite{display:inline-block;margin-top:10px;color:var(--bleu);font-weight:600}
+
+/* Étapes */
+.etapes{list-style:none;display:grid;gap:10px;margin-top:14px;max-width:760px;counter-reset:e}
+.etapes li{background:var(--carte);border-radius:18px;padding:16px 18px 16px 62px;position:relative;counter-increment:e}
+.etapes li::before{content:counter(e);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--fond);color:var(--bleu);font-weight:700;display:flex;align-items:center;justify-content:center}
+.etapes b{display:block;font-size:18px}
+.etapes span{color:var(--doux)}
+
+/* Exemple (SMS, fiche, devis) : toujours marqué « Exemple » */
+.exemple{background:var(--carte);border-radius:var(--r);padding:18px;max-width:420px;margin:16px 0}
+.exemple .etiquette{display:inline-block;font-size:14px;font-weight:600;color:var(--doux);background:var(--fond2);border-radius:8px;padding:2px 10px;margin-bottom:10px}
+.bulle{background:var(--fond);border-radius:18px 18px 18px 6px;padding:12px 14px;margin:8px 0;font-size:16px}
+.bulle.moi{background:var(--bleu);color:#fff;border-radius:18px 18px 6px 18px;margin-left:auto;max-width:88%}
+.bulle small{display:block;font-size:14px;opacity:.8;margin-top:4px}
+.fiche{border:1px solid var(--ligne);border-radius:14px;padding:12px 14px;font-size:16px}
+.fiche div{display:flex;gap:10px;padding:4px 0}
+.fiche div b{flex:0 0 96px;color:var(--doux);font-weight:500}
+
+/* Tableaux */
+.tableau{overflow-x:auto;margin:14px 0 18px;max-width:760px}
+table{width:100%;border-collapse:collapse;background:var(--carte);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--ligne)}
+th{background:var(--fond2);font-weight:600}
+tr:last-child td{border-bottom:0}
+
+/* Encadrés */
+.encadre{background:var(--bleu-pale);border-radius:var(--r);padding:16px 18px;margin:16px 0;max-width:760px}
+.encadre.neutre{background:var(--carte)}
+.encadre b{font-weight:600}
+.limites{background:var(--carte);border-radius:var(--r);padding:18px 20px;margin:16px 0;max-width:760px}
+.limites h3{margin-bottom:8px}
+.limites ul{padding-left:20px}
+.sources{font-size:14px;color:var(--doux);max-width:760px}
+.sources li{margin-bottom:4px}
+
+/* Prix */
+.offres{display:grid;gap:14px;margin-top:16px}
+@media(min-width:760px){.offres{grid-template-columns:1fr 1fr}}
+.offre{background:var(--carte);border-radius:var(--r);padding:22px}
+.offre .nom{font-weight:600;color:var(--doux)}
+.offre .px{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.offre .px2{font-size:26px;display:flex;flex-wrap:wrap;gap:0 12px}
+.offre .px2 span{white-space:nowrap}
+.offre p{color:var(--doux);margin-top:6px}
+.offre .lancement{font-size:15px;line-height:1.45;margin-top:10px;color:var(--texte)}
+.offre .tva{font-size:14px}
+.offre ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.offre li{padding-left:26px;position:relative}
+.offre li::before,.coche li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--bleu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.coche{list-style:none;display:grid;gap:8px;margin-top:14px;max-width:760px}
+.coche li{background:var(--carte);border-radius:14px;padding:14px 16px 14px 44px;position:relative}
+.coche li::before{left:16px;top:17px}
+
+/* FAQ */
+.faq{max-width:760px}
+.faq details{background:var(--carte);border-radius:16px;margin-top:10px}
+.faq summary{list-style:none;cursor:pointer;min-height:56px;padding:14px 48px 14px 18px;font-weight:600;position:relative;display:flex;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;font-size:24px;color:var(--bleu);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details>div{padding:0 18px 16px;color:var(--doux)}
+
+/* Liste d'attente */
+.attente{background:var(--carte);border-radius:var(--r);padding:20px;max-width:560px}
+.attente .date{font-size:15px;font-weight:600;color:var(--bleu)}
+.attente form{display:grid;gap:10px;margin-top:12px}
+.attente input,.attente select{font:inherit;font-size:17px;width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--ligne);border-radius:12px;background:#fff;color:var(--texte);-webkit-appearance:none;appearance:none}
+.attente select{background-image:linear-gradient(45deg,transparent 50%,#515154 50%),linear-gradient(135deg,#515154 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.attente .btn{width:100%}
+.attente .aide{color:var(--doux);font-size:14px;margin-top:8px}
+.attente .msg{font-size:16px;font-weight:600}
+.attente .msg.err{color:var(--erreur)}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* Appel à l'action de fin de page */
+.appel{background:var(--carte);border-radius:var(--r);padding:24px;margin:10px 0 0}
+.appel p{color:var(--doux);max-width:620px}
+
+/* Pied de page */
+.pied{margin-top:40px;padding:30px 0 40px;border-top:1px solid var(--ligne);color:var(--doux);font-size:14px}
+.pied .colonnes{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.pied .colonnes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pied h2{font-size:14px;font-weight:600;color:var(--texte);margin:0 0 2px;letter-spacing:0}
+.pied ul{list-style:none}
+.pied a{display:inline-flex;align-items:center;min-height:44px;color:var(--doux);text-decoration:none;font-size:15px}
+.pied a:hover{color:var(--bleu);text-decoration:underline}
+.pied .legal{margin-top:18px}
+#nl-badge-frame{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.carte{transition:none}}
+.pied .links{display:flex;flex-wrap:wrap;gap:0 18px}
