@@ -938,3 +938,16 @@
   to = "/404.html"
   status = 410
   force = true
+
+# Site complet (10/12/2026) : anciennes pages remplacées par leur page V2.
+[[redirects]]
+  from = "/guides/ia-pour-artisan/*"
+  to = "/assistant-ia-artisan/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guide-devis/*"
+  to = "/guides/relancer-un-devis/"
+  status = 301
+  force = true

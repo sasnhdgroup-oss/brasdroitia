@@ -1,18 +1,38 @@
 # Bras Droit IA
 
-> Bras Droit IA (marque de SCALINEA EURL, France) est un service en ligne pour les artisans du bâtiment (plombiers, chauffagistes, électriciens, serruriers, climaticiens, vitriers, maçons, peintres, menuisiers, carreleurs, couvreurs, plaquistes). Quand l'artisan manque un appel, son client reçoit un SMS à son nom et décrit sa demande ; l'artisan la retrouve triée, dicte son devis, et les relances sont prêtes : rien ne part vers un client sans son accord. Ouverture en janvier 2027. Réservé aux professionnels.
+> Bras Droit IA (marque de SCALINEA, France) est un service en ligne pour les artisans seuls du bâtiment (plombiers, électriciens, chauffagistes…). Quand l'artisan manque un appel, son client reçoit un SMS à son nom et décrit sa demande à un assistant IA ; l'artisan la retrouve triée, dicte son devis, et l'appli prépare les relances des devis et des impayés, toujours validées par l'artisan. Ouverture en janvier 2027.
 
-## Prix (hors taxes, en euros)
-- Page gratuite : 0 €, 5 demandes et 5 devis relancés par mois.
-- Le Bras Droit : 49 € HT par mois (58,80 € TTC). Prix fondateur : 39 € HT par mois (46,80 € TTC) pendant 12 mois, réservé aux 30 premiers abonnés qui enregistrent leur carte et dont l'essai a commencé au plus tard le 28 février 2027 ; ensuite 49 € HT par mois.
-- 14 jours gratuits, sans carte bancaire ; 1er mois remboursé si l'on arrête dans les 30 jours, une fois par entreprise ; sans engagement.
+## Offres
+- Version gratuite : 0 €, page de demande de devis, 5 demandes et 5 devis relancés par mois.
+- Le Bras Droit : 49 € HT par mois (58,80 € TTC), tout inclus, 100 minutes de standard vocal et 100 SMS par mois, jamais coupé au-delà.
+- Prix fondateur : 39 € HT/mois (46,80 € TTC) pendant 12 mois, réservé aux 30 premiers abonnés qui enregistrent leur carte et dont l'essai a commencé au plus tard le 28 février 2027.
+- 14 jours gratuits sans carte bancaire ; 1er mois remboursé si l'on arrête dans les 30 jours, une fois par entreprise ; sans engagement.
 
 ## Pages
-- [Accueil et liste d'attente](https://brasdroitia.com/): le service, les prix, l'inscription pour être prévenu de l'ouverture.
-- [Générateur gratuit de relance de devis](https://brasdroitia.com/relance-devis/): message de relance prêt en 30 secondes, sans inscription.
-- [5 modèles gratuits pour les devis](https://brasdroitia.com/guide-devis/): répondre à une demande, envoyer et relancer un devis.
-- [Guides pour les artisans](https://brasdroitia.com/guides/)
+- [Aucune demande perdue.](https://brasdroitia.com/) : Pour les artisans du bâtiment : appel manqué, votre client reçoit un SMS, sa demande arrive triée, vous dictez le devis, les relances sont prêtes. Dès 0 €.
+- [Tarifs : une version gratuite, une formule complète](https://brasdroitia.com/tarifs/) : Version gratuite à 0 € ou Le Bras Droit à 49 € HT par mois (58,80 € TTC). 14 jours gratuits sans carte, sans engagement, 1er mois remboursé dans les 30 jours.
+- [Vos questions sur Bras Droit IA](https://brasdroitia.com/faq/) : Numéro de téléphone, assistant IA, devis dicté, relances, prix, données, arrêt de l'abonnement : les réponses claires aux questions des artisans sur Bras Droit IA.
+- [Qui sommes-nous](https://brasdroitia.com/qui-sommes-nous/) : Bras Droit IA est édité par SCALINEA, EURL française immatriculée au RCS de Créteil. Pourquoi le service existe, ce qu'il fait et ce que nous nous interdisons.
+- [Sécurité des données : ce que deviennent les demandes de vos clients](https://brasdroitia.com/securite-donnees/) : Où sont hébergées les demandes de vos clients, quels prestataires les traitent, combien de temps elles sont gardées, et ce que Bras Droit IA ne fait jamais d'elles.
+- [Un assistant IA qui prépare les demandes de vos clients](https://brasdroitia.com/assistant-ia-artisan/) : L'assistant IA pose les bonnes questions à vos clients, par écrit ou au téléphone, reçoit les photos et trie par urgence. Il dit qu'il est une IA et ne promet rien.
+- [Demander un avis Google à vos clients, simplement et dans les règles](https://brasdroitia.com/avis-google-artisan/) : Chantier fini : le message avec le lien de votre fiche Google est prêt, vous l'envoyez depuis votre téléphone. Aucun faux avis, aucune contrepartie : les règles.
+- [Vous parlez, votre devis se met en forme](https://brasdroitia.com/devis-dicte/) : Dictez votre devis sur votre téléphone : il se met en forme à votre nom, avec les mentions obligatoires. Vous relisez chaque ligne, puis vous l'envoyez. Exemple.
+- [Vos devis relancés à 3 et 7 jours, sans y penser](https://brasdroitia.com/relance-automatique-devis/) : L'appli prépare la relance de chaque devis à 3 et 7 jours, même Obat, PDF ou papier. Vous validez, elle part par e-mail ou depuis votre WhatsApp. Garde-fous inclus.
+- [Facture impayée : des rappels prêts, que vous envoyez vous-même](https://brasdroitia.com/relance-facture-impayee/) : Rappels de facture impayée préparés au bon moment, envoyés depuis votre téléphone. Délais, pénalités, indemnité de 40 €, injonction de payer : les règles.
+- [Appel manqué ? Votre client reçoit un SMS à votre nom](https://brasdroitia.com/sms-appel-manque/) : Vous ne décrochez pas : un standard vocal IA prend la demande, ou votre client reçoit un SMS avec le lien de votre page. Texte exact, horaires, lien Stop SMS.
+- [Chauffagiste : passer l'hiver sans perdre une demande](https://brasdroitia.com/chauffagiste/) : Chauffagiste seul : l'hiver, chaque appel manqué reçoit un SMS à votre nom. Votre client indique marque, âge et code erreur. Vous rappelez dans le bon ordre.
+- [Électricien : la panne décrite avant que vous rappeliez](https://brasdroitia.com/electricien/) : Électricien seul : panne, différentiel qui saute, rénovation, borne de recharge. Votre client répond aux bonnes questions, vous rappelez en sachant quoi apporter.
+- [Plombier : chaque fuite arrive triée, avec la photo](https://brasdroitia.com/plombier/) : Plombier seul : votre client décrit sa fuite, son WC bouché ou son chauffe-eau, photo à l'appui. Vous savez avant de rappeler si c'est urgent et s'il est locataire.
+- [Artisan du bâtiment : comment trouver des clients](https://brasdroitia.com/guides/artisan-trouver-des-clients/) : Artisan du bâtiment, comment trouver des clients ? Fiche Google, bouche-à-oreille, syndics, plateformes, RGE : coût, temps, délai, et un plan d'action sur 30 jours.
+- [Demander un avis Google à un client, quand on est artisan du bâtiment](https://brasdroitia.com/guides/demander-avis-google-client/) : Artisan du bâtiment : quand demander un avis Google, modèles de SMS et d'e-mail, réponse à un avis négatif, et ce que Google et la loi interdisent (faux avis).
+- [Devis d'artisan : les mentions obligatoires et le bon taux de TVA](https://brasdroitia.com/guides/devis-artisan-mentions-tva/) : Devis d'artisan du bâtiment : mentions obligatoires, devis gratuit ou payant, durée de validité, assurance décennale, TVA à 20 %, 10 % ou 5,5 % et mention du client.
+- [Relancer un devis : quand, comment, avec quels mots](https://brasdroitia.com/guides/relancer-un-devis/) : Relancer un devis sans insister : calendrier J+3, J+7, J+14, choix du canal, modèles de SMS, d'e-mail et d'appel à copier, devis perdu et durée de validité.
+- [Se faire payer quand on est artisan : de l'acompte à l'injonction de payer](https://brasdroitia.com/guides/se-faire-payer-artisan/) : Artisan du bâtiment : acompte ou arrhes, délais de paiement, pénalités et indemnité de 40 €, mentions de la facture, relance, mise en demeure, injonction de payer.
+- [Ne plus rater d'appels sur un chantier](https://brasdroitia.com/ne-plus-rater-appels/) : Artisan seul, comment ne plus rater d'appels sur un chantier ? Messagerie, renvoi d'appel, secrétariat, SMS, standard IA : coûts, limites et méthode en 5 étapes.
+- [Ressources pour les artisans](https://brasdroitia.com/guides/) : Guides pratiques et outils gratuits pour les artisans du bâtiment : appels manqués, relance de devis, clients, paiement, avis Google, mentions du devis et TVA.
+- [Calcul de la TVA des travaux](https://brasdroitia.com/outils/calcul-tva-travaux/) : Quel taux de TVA pour vos travaux : 20 %, 10 % ou 5,5 % ? Quatre questions, le taux, la TVA et le TTC, et la mention à faire signer au client. Règles 2026.
+- [Modèle de devis artisan, à remplir en ligne](https://brasdroitia.com/outils/modele-devis-artisan/) : Modèle de devis gratuit pour artisan du bâtiment : mentions obligatoires, lignes HT, TVA à 20, 10 ou 5,5 %, déplacement, totaux calculés. À imprimer en PDF.
+- [Générateur de relance de devis](https://brasdroitia.com/relance-devis/) : outil gratuit, message de relance prêt en 30 secondes.
 
-## Ressources pour les artisans
-- [Relancer un devis : quand et comment, avec des modèles de messages](https://brasdroitia.com/guides/relancer-un-devis/): Relancer un devis sans paraître insistant : quand relancer, par SMS, appel ou e-mail, et modèles de messages prêts à copier pour artisans du bâtiment.
-- [Confirmer un rendez-vous de chantier la veille par SMS : les 5 éléments à écrire](https://brasdroitia.com/astuces/sms-confirmation-rendez-vous-chantier/): La veille d'un chantier, un SMS de confirmation au client pour vérifier le créneau, l'adresse et l'accès. 5 éléments, un modèle à copier et un avant / après.
+## Contact
+contact@brasdroitia.com · SCALINEA, 22 rue Parmentier, 94550 Chevilly-Larue, France

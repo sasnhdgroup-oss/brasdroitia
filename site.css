@@ -155,3 +155,9 @@ tr:last-child td{border-bottom:0}
 #nl-badge-frame{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.carte{transition:none}}
 .pied .links{display:flex;flex-wrap:wrap;gap:0 18px}
+/* Écrans étroits (360 px) : rien ne dépasse de l'écran */
+.entete .wrap>*{min-width:0}
+.menu{max-width:100%}
+.pied .colonnes>div{min-width:0}
+.pied a{overflow-wrap:anywhere}
+main,section,.wrap{min-width:0}
