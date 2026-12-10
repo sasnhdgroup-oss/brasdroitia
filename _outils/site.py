@@ -13,13 +13,13 @@ SITE = 'https://brasdroitia.com'
 OUVERT = False  # jour de l'ouverture : True, et LIEN_APPLI ci-dessous ; le bouton passe de « Être prévenu » à « Essayer 14 jours »
 LIEN_APPLI = 'https://app.brasdroitia.com/'
 
-MENU = [('Fonctions', '/#fonctions'), ('Métiers', '/#metiers'), ('Tarifs', '/tarifs/'), ('Guides', '/guides/'), ('Outils', '/#outils'), ('FAQ', '/faq/')]
+MENU = [('Le service', '/comment-ca-marche/'), ('Fonctions', '/fonctions/'), ('Métiers', '/metiers/'), ('Tarifs', '/tarifs/'), ('Ressources', '/guides/'), ('L\'entreprise', '/qui-sommes-nous/')]
 PIED = [
-    ('Fonctions', [('Page de demande et assistant IA', '/assistant-ia-artisan/'), ('Devis dicté', '/devis-dicte/'),
+    ('Le service', [('Comment ça marche', '/comment-ca-marche/'), ('Toutes les fonctions', '/fonctions/'), ('Page de demande et assistant IA', '/assistant-ia-artisan/'), ('Devis dicté', '/devis-dicte/'),
                    ('Relance des devis', '/relance-automatique-devis/'), ('Relance des impayés', '/relance-facture-impayee/'), ('Avis Google', '/avis-google-artisan/')]),
-    ('Métiers', [('Plombier', '/plombier/'), ('Électricien', '/electricien/'), ('Chauffagiste', '/chauffagiste/')]),
+    ('Métiers', [('Tous les métiers', '/metiers/'), ('Plombier', '/plombier/'), ('Électricien', '/electricien/'), ('Chauffagiste', '/chauffagiste/'), ('Serrurier', '/serrurier/'), ('Couvreur', '/couvreur/'), ('Climaticien', '/climaticien/'), ('Maçon', '/macon/'), ('Menuisier', '/menuisier/'), ('Peintre', '/peintre/')]),
     ('Ressources', [('Tous les guides', '/guides/'), ('Ne plus rater d\'appels', '/ne-plus-rater-appels/'), ('Relancer un devis', '/guides/relancer-un-devis/'),
-                    ('Générateur de relance', '/relance-devis/'), ('Modèle de devis', '/outils/modele-devis-artisan/'), ('Calcul de la TVA des travaux', '/outils/calcul-tva-travaux/')]),
+                    ('Page de demande de devis', '/guides/page-demande-devis-artisan/'), ('Fiche Google', '/guides/fiche-google-artisan/'), ('Choisir son logiciel', '/guides/logiciel-artisan-choisir/'), ('Générateur de relance', '/relance-devis/'), ('Modèle de devis', '/outils/modele-devis-artisan/'), ('Calcul de la TVA des travaux', '/outils/calcul-tva-travaux/')]),
     ('Bras Droit IA', [('Tarifs', '/tarifs/'), ('Questions fréquentes', '/faq/'), ('Sécurité des données', '/securite-donnees/'), ('Qui sommes-nous', '/qui-sommes-nous/'),
                        ('Mentions légales', '/mentions-legales.html'), ('CGV', '/cgv.html'), ('Confidentialité', '/confidentialite.html'), ('contact@brasdroitia.com', 'mailto:contact@brasdroitia.com')]),
 ]
@@ -113,7 +113,7 @@ def page(m, toutes):
         appel = appel.replace(formulaire(url.strip('/') or 'accueil'), '')
     maj = m.get('maj', date.today().isoformat())
     jj = maj[8:10] + '/' + maj[5:7] + '/' + maj[:4]
-    entete = f'''<section class="haut"><div class="wrap">
+    entete = '' if m.get('entete_perso') else f'''<section class="haut"><div class="wrap">
 {f'<p class="sur">{E(m["sur"])}</p>' if m.get("sur") else ''}
 <h1>{m["h1"]}</h1>
 {f'<p class="chapo">{m["chapo"]}</p>' if m.get("chapo") else ''}

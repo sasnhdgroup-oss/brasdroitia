@@ -33,38 +33,27 @@ Un fichier par page dans `/home/user/brasdroitia/_pages/<nom>.html`. Modèle à 
 - **Une section « Ce que l'outil ne fait pas » (`limites`)** sur les pages fonction et métier.
 - **Chiffres et règles de droit sourcés**, avec un lien vers la source primaire dans une liste `sources` en fin de page : Légifrance, service-public.fr / entreprendre.service-public.fr, impots.gouv.fr, economie.gouv.fr, CNIL, INSEE, CAPEB, FFB. Niveau de chaque chiffre : **vérifié** (page officielle ouverte, à privilégier en ouvrant la page avec WebFetch ou l'agent web-fetch), sinon ne cite pas le chiffre. **Aucun chiffre inventé.**
 - **Ton** : vouvoiement, phrases courtes, mots du métier, aucun jargon (pas de « SaaS », « CRM », « lead », « workflow »). Phrases de 25 mots au plus. Pas de promesse de résultat chiffrée (« +30 % de chantiers »).
-- **Liens internes** : 3 à 6 par page, vers les autres pages du site. Adresses du site :
+- **Liens internes** : 4 à 8 par page, dont au moins une page « hub » (`/fonctions/`, `/metiers/`, `/guides/`, `/comment-ca-marche/`), vers les autres pages du site. Adresses du site :
   - pages de vente : `/`, `/tarifs/`, `/faq/` ;
-  - fonctions : `/sms-appel-manque/`, `/assistant-ia-artisan/`, `/devis-dicte/`, `/relance-automatique-devis/`, `/relance-facture-impayee/`, `/avis-google-artisan/` ;
-  - métiers : `/plombier/`, `/electricien/`, `/chauffagiste/` ;
-  - guides : `/ne-plus-rater-appels/`, `/guides/relancer-un-devis/`, `/guides/artisan-trouver-des-clients/`, `/guides/se-faire-payer-artisan/`, `/guides/demander-avis-google-client/`, `/guides/devis-artisan-mentions-tva/`, `/guides/` ;
+  - service : `/comment-ca-marche/`, `/fonctions/` ; fonctions : `/assistant-ia-artisan/`, `/devis-dicte/`, `/relance-automatique-devis/`, `/relance-facture-impayee/`, `/avis-google-artisan/` ;
+  - métiers : `/metiers/`, `/plombier/`, `/electricien/`, `/chauffagiste/`, `/serrurier/`, `/couvreur/`, `/climaticien/`, `/macon/`, `/menuisier/`, `/peintre/` ;
+  - guides : `/ne-plus-rater-appels/`, `/guides/relancer-un-devis/`, `/guides/artisan-trouver-des-clients/`, `/guides/se-faire-payer-artisan/`, `/guides/demander-avis-google-client/`, `/guides/devis-artisan-mentions-tva/`, `/guides/page-demande-devis-artisan/`, `/guides/fiche-google-artisan/`, `/guides/logiciel-artisan-choisir/`, `/guides/` ;
   - outils : `/relance-devis/`, `/outils/modele-devis-artisan/`, `/outils/calcul-tva-travaux/` ;
   - confiance : `/securite-donnees/`, `/qui-sommes-nous/`.
 - **Longueur** : page fonction ou métier de 700 à 1 100 mots ; guide de 1 500 à 2 500 mots ; outil de 500 à 900 mots autour de l'outil.
 
-## Ce que fait le service (vérité à respecter, ne rien promettre d'autre)
-Source : les CGV v4 (`/home/user/nhd-qg/livrables/scalinea/bras-droit-ia-valeur/2026-11-29-L7-juridique/cgv-v4.md`), à lire pour tout détail.
-- **Offres** :
-  - Version gratuite à 0 € : page de demande de devis, QR code, assistante écrite, **5 demandes et 5 devis relancés par mois**, mention « avec Bras Droit IA ».
-  - **Le Bras Droit à 49 € HT par mois (58,80 € TTC)** : tout, sans option payante.
-  - Prix fondateur : utiliser **exactement** la phrase de l'art. 8.1, ou la balise `{{PRIX}}`.
-  - 14 jours gratuits sans carte bancaire ; 1er mois remboursé si l'on arrête dans les 30 jours, une fois par entreprise ; sans engagement.
-  - Ouverture en **janvier 2027**.
-- **Téléphone** : l'artisan garde son numéro, grâce à un renvoi d'appel « si pas de réponse » vers un numéro du service.
-  - Standard vocal IA qui s'annonce comme une IA et prend la demande.
-  - Appel manqué : le client reçoit un SMS « [Entreprise] : appel manqué. Décrivez votre besoin, [Prénom] vous rappelle : [lien] Stop SMS : [lien] ».
-  - Si le client dit « urgent », l'IA essaie de passer l'appel à l'artisan (réglage par défaut : « toujours »).
-  - Danger signalé (gaz, feu, électricité) : l'IA lit la consigne de sécurité officielle, raccroche et prévient l'artisan.
-  - 100 minutes et 100 SMS inclus par mois ; au-delà, SMS au lieu du standard, jamais coupé, rien à payer en plus.
-- **Demandes** : page de demande à son nom, QR code, partage sur WhatsApp et les réseaux. Un assistant IA écrit pose les questions et reçoit les photos. La demande arrive triée, l'urgence est repérée. Résumé du matin.
-- **Devis** :
-  - devis dicté à l'oral, mis en forme à son nom (PDF, mentions) ;
-  - relance de tous les devis, y compris Obat ou photo d'un devis papier : à 3 jours et 7 jours, préparée par l'appli et **validée par l'artisan** ;
-  - par e-mail, envoyée par le service ; par WhatsApp ou SMS, envoyée par l'artisan lui-même depuis son téléphone ;
-  - arrêt sur « Gagné » ou « Perdu », lien « Ne plus recevoir de rappel ».
-- **Argent et réputation** : rappels d'impayés préparés (l'artisan les envoie lui-même, jamais de mise en demeure automatique), demande d'avis Google (lien vers la fiche, aucun avis inventé), bilan en euros.
-- **Données** : hébergement Render (Francfort) ; IA Claude d'Anthropic (sans entraînement sur les données) ; voix Twilio et Google, aucun enregistrement du son, seulement la transcription. Les clients de l'artisan sont à lui seul, jamais revendus.
-- **Pas encore ouvert** : écrire « à l'ouverture », ne jamais dire « des centaines d'artisans l'utilisent ». **Aucun témoignage, aucun avis, aucune note inventés.**
+## Ce que fait le service À L'OUVERTURE (janvier 2027) : vérité à respecter, ne rien promettre d'autre
+Source : `cgv-v4-ouverture.md` dans /home/user/nhd-qg/livrables/scalinea/bras-droit-ia-valeur/2026-11-29-L7-juridique/ (à lire pour tout détail).
+- **Offres** : version gratuite à 0 € (page de demande de devis, QR code, assistant IA écrit, **5 demandes et 5 devis relancés par mois**, mention « avec Bras Droit IA ») ; **Le Bras Droit 49 € HT par mois (58,80 € TTC)**, sans option payante, demandes et relances sans quota mensuel (usage normal : 40 devis relancés par semaine). Prix fondateur : utiliser la balise `{{PRIX}}` ou **exactement** la phrase de l'art. 8.1. 14 jours gratuits sans carte ; 1er mois remboursé si l'on arrête dans les 30 jours qui suivent le premier prélèvement, une fois par entreprise ; sans engagement. Ouverture en **janvier 2027**.
+- **Demandes** : page de demande de devis au nom de l'artisan, lien et QR code à mettre sur sa fiche Google, son véhicule, ses devis, WhatsApp, les réseaux et le message de son répondeur. Un **assistant IA écrit** pose les questions du métier et reçoit les photos ; il dit qu'il est une IA ; il ne donne ni prix ni date. La demande arrive triée, urgence repérée ; résumé du matin par e-mail.
+- **Devis** : devis dicté (dictée sur le téléphone de l'artisan ou par le micro du clavier), mis en forme à son nom (PDF, mentions) ; l'artisan relit et envoie.
+- **Relances** : de tous les devis (y compris Obat, PDF, photo d'un devis papier), à 3 et 7 jours, préparées par l'appli et **validées par l'artisan** ; par e-mail envoyée par le service, ou par SMS ou WhatsApp **envoyée par l'artisan lui-même** depuis son téléphone (« Ouvrir dans mon WhatsApp »). Garde-fous : 4 jours au moins entre deux relances, lien « Ne plus recevoir de rappel », arrêt sur Gagné ou Perdu.
+- **« Parler au Bras Droit »** : l'artisan écrit ou dicte une phrase, l'IA prépare une carte « Préparé · à vous de valider », rien ne part sans lui.
+- **Rendez-vous** : l'appli propose des créneaux que l'artisan valide et confirme lui-même à son client (sans agenda Google, sans SMS du service).
+- **Argent et réputation** : rappels d'impayés préparés (l'artisan les envoie, jamais de mise en demeure automatique) ; une demande d'avis Google par chantier, sans relance, aucun avis inventé ; bilan en euros.
+- **Données** : hébergement Render (Francfort), IA Claude d'Anthropic (sans entraînement, effacement sous 30 jours), e-mails Brevo. Les clients de l'artisan sont à lui seul, jamais revendus.
+- **CE QUE LE SERVICE NE FAIT PAS (ne jamais le promettre, ne jamais écrire « bientôt »)** : il ne répond pas au téléphone (pas de standard vocal), ne renvoie pas d'appel, n'envoie **aucun SMS** de lui-même (ni après un appel manqué, ni confirmation, ni rappel la veille), pas de transfert d'urgence, pas d'agenda Google. Les guides peuvent décrire ces solutions comme existant **sur le marché**, en précisant que Bras Droit IA ne les propose pas.
+- **Pas encore ouvert** : « à l'ouverture » ; aucun témoignage, avis ou note inventés ; jamais « des centaines d'artisans l'utilisent ».
 
 ## Charte des mots
 Écrire « Bras Droit IA », « Le Bras Droit » (l'offre), « la version gratuite », « votre client », « votre demande », « votre devis ». Interdits : « leads », « prospects », « automatisation magique », « révolutionnaire ».
