@@ -1,11 +1,11 @@
 <!--{"url":"/assistant-ia-artisan/","type":"fonction","titre":"Assistant IA pour artisan : des demandes complètes et triées","sur":"Fonction · Demandes","h1":"Un assistant IA qui prépare les demandes de vos clients",
-"description":"L'assistant IA écrit pose les bonnes questions à vos clients sur votre page, reçoit les photos et trie par urgence. Il dit qu'il est une IA et ne promet rien.",
-"chapo":"Vous rappelez votre client en sachant déjà ce qu'il veut, où, pour quand, avec une photo. Sans avoir passé dix minutes au téléphone.",
-"definition":"L'<b>assistant IA de Bras Droit IA</b> répond par écrit à vos clients sur votre page de demande, ouverte depuis votre lien ou votre QR code. Il annonce qu'il est une IA, pose les questions utiles, reçoit les photos et vous transmet une fiche triée par urgence. Il ne donne jamais de prix ni de date : c'est vous qui rappelez.",
+"description":"L'assistant IA écrit pose les bonnes questions à vos clients sur votre page, lit les photos et les décrit par écrit. Il dit qu'il est une IA et ne promet rien.",
+"chapo":"Vous rappelez votre client en sachant déjà ce qu'il veut, où, pour quand, avec la description de sa photo. Sans avoir passé dix minutes au téléphone.",
+"definition":"L'<b>assistant IA de Bras Droit IA</b> répond par écrit à vos clients sur votre page de demande, ouverte depuis votre lien ou votre QR code. Il annonce qu'il est une IA, pose les questions utiles, décrit les photos par écrit et vous transmet une fiche. L'urgence signalée par votre client passe en tête de liste. Il ne donne jamais de prix ni de date : c'est vous qui rappelez.",
 "fil":[["Fonctions","/fonctions/"],["Assistant IA","/assistant-ia-artisan/"]],"maj":"2026-12-10",
 "faq":[["Mes clients vont-ils croire qu'ils me parlent ?","Non. L'assistant dit dès le début qu'il est une IA et que c'est vous qui rappelez. Vous ne pouvez pas retirer cette mention : la loi européenne sur l'IA l'impose."],
 ["L'assistant peut-il se tromper ?","Oui : une phrase mal comprise, une photo mal lue. Chaque fiche porte « Résumé rédigé par l'IA ». Vérifiez les informations avec votre client avant de vous déplacer."],
-["Comment repère-t-il une urgence ?","D'après les mots de votre client (« urgent », « fuite », « plus de chauffage »), jamais d'après une impression. La fiche est alors marquée « Urgent »."],
+["Comment sait-il qu'une demande est urgente ?","Il ne l'évalue pas. Il demande à votre client son délai. Si votre client indique « aujourd'hui », la demande passe en tête de liste, avec ce délai."],
 ["Les photos de mes clients sont-elles gardées ?","Non. Elles sont lues, puis oubliées. Seule leur description écrite reste sur la fiche."],
 ["L'assistant est-il dans la version gratuite ?","Oui, pour 5 demandes par mois. Avec Le Bras Droit, il n'y a pas de quota de demandes. Voir les <a href=\"/tarifs/\">tarifs</a>."],
 ["L'assistant répond-il au téléphone ?","Non. Bras Droit IA ne répond pas au téléphone à votre place. Un conseil : mettez le lien de votre page dans le message de votre répondeur, pour que le client décrive sa demande par écrit."]]}-->
@@ -15,7 +15,7 @@
 <div class="exemple"><span class="etiquette">Exemple</span>
 <div class="bulle"><b>Vous échangez avec l'assistante IA de Plomberie Paul.</b> Elle prépare votre demande pour Paul, qui vous rappelle. Elle ne donne ni prix ni rendez-vous. En cas de danger, quittez les lieux et appelez le 18 ou le 112 (le 114 par SMS si vous êtes sourd ou malentendant).<small>Premier message sur la page de demande</small></div>
 <div class="bulle moi">Bonjour, mon ballon d'eau chaude fuit par le bas, il y a de l'eau par terre.</div>
-<div class="bulle">D'accord. Pouvez-vous m'envoyer une photo du ballon et de sa plaque ?</div>
+<div class="bulle">D'accord. Pouvez-vous m'envoyer une photo du ballon et de sa plaque ? Elle m'aide à décrire votre besoin à Paul.</div>
 <div class="bulle moi">Voilà. [photo]</div>
 <div class="bulle">Merci. Quel est votre code postal, et quand êtes-vous disponible pour que Paul vous rappelle ?</div>
 </div>
@@ -39,8 +39,8 @@
 <tr><td>Où</td><td>Votre page de demande, ouverte par votre lien, votre QR code ou un message WhatsApp</td></tr>
 <tr><td>Questions</td><td>Besoin, précisions du métier, code postal, délai, moment pour vous rappeler</td></tr>
 <tr><td>Photos</td><td>Il les demande, les lit, puis les oublie ; seule leur description reste</td></tr>
-<tr><td>Urgence</td><td>Fiche marquée « Urgent », placée en tête de votre liste, alerte par e-mail</td></tr>
-<tr><td>Danger (gaz, feu, électricité)</td><td>Consigne : quitter les lieux, appeler le 18 ou le 112 ; fiche marquée « Urgent »</td></tr>
+<tr><td>Urgence</td><td>Il n'évalue pas la gravité : le délai indiqué par votre client (« aujourd'hui ») place la demande en tête de liste</td></tr>
+<tr><td>Danger</td><td>Pas un service d'urgence : le premier message rappelle d'appeler le 18 ou le 112</td></tr>
 <tr><td>Formule</td><td>Version gratuite (5 demandes par mois) et Le Bras Droit (sans quota)</td></tr>
 </tbody></table></div>
 <p class="texte">Les questions s'adaptent à votre métier : marque de la chaudière pour un <a href="/chauffagiste/">chauffagiste</a>, type de tableau pour un <a href="/electricien/">électricien</a>.</p>
@@ -50,10 +50,10 @@
 <h2>La fiche que vous recevez</h2>
 <p class="intro">Une alerte arrive par e-mail et dans votre espace, avec un bouton pour appeler votre client.</p>
 <div class="exemple"><span class="etiquette">Exemple</span>
-<div class="fiche"><div><b>Client</b><span>Mme Durand, 28000 Chartres</span></div><div><b>Besoin</b><span>Ballon d'eau chaude 200 L qui fuit par le bas, eau au sol</span></div><div><b>Photo</b><span>Ballon électrique, plaque lisible, traces de rouille en bas de la cuve</span></div><div><b>Délai</b><span>Urgent</span></div><div><b>Rappel souhaité</b><span>Avant 18 h</span></div></div>
+<div class="fiche"><div><b>Client</b><span>Mme Durand, 28000 Chartres</span></div><div><b>Besoin</b><span>Ballon d'eau chaude 200 L qui fuit par le bas, eau au sol</span></div><div><b>Photo décrite</b><span>Ballon électrique, plaque lisible, traces de rouille en bas de la cuve</span></div><div><b>Délai indiqué par le client</b><span>Aujourd'hui</span></div><div><b>Rappel souhaité</b><span>Avant 18 h</span></div></div>
 <p><small>Résumé rédigé par l'IA à partir de l'échange écrit du 14/01 à 9 h 12. Rien n'a été promis à votre client : aucun prix, aucun rendez-vous.</small></p>
 </div>
-<p class="texte">Les demandes sont classées : urgentes en haut, puis les autres par date. Vous savez qui rappeler en premier entre deux chantiers.</p>
+<p class="texte">Les demandes sont classées : celles que vos clients disent urgentes en haut, puis les autres par date. Vous savez qui rappeler en premier entre deux chantiers.</p>
 </div></section>
 
 <section class="bloc"><div class="wrap">
@@ -87,7 +87,7 @@
 <li>Il ne donne aucun prix, aucune date, aucun délai, aucun diagnostic.</li>
 <li>Il ne prend aucun engagement en votre nom : rien n'existe avant votre devis signé.</li>
 <li>Il n'invente rien : s'il lui manque une information, il laisse un blanc à compléter.</li>
-<li>Il ne juge pas la gravité d'un danger : il lit la consigne officielle.</li>
+<li>Il n'évalue jamais la gravité d'une situation.</li>
 <li>Il ne répond pas au téléphone à votre place et n'envoie aucun SMS à vos clients.</li>
 <li>Il n'analyse pas les émotions de vos clients.</li>
 <li>Il ne pose aucune question sur la santé de vos clients.</li>

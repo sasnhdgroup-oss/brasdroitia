@@ -34,7 +34,7 @@ LOGICIEL = {"@type": "SoftwareApplication", "@id": SITE + "/#logiciel", "name": 
             "description": "Service en ligne pour les artisans : page de demande de devis avec un assistant IA, demande triée, devis dicté, relance des devis et des impayés, demande d'avis Google.",
             "offers": [{"@type": "Offer", "name": "Page gratuite", "price": "0", "priceCurrency": "EUR", "description": "Page de demande de devis : 5 demandes et 5 devis relancés par mois."},
                        {"@type": "Offer", "name": "Le Bras Droit", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "EUR", "valueAddedTaxIncluded": False, "billingDuration": "P1M"}},
-                       {"@type": "Offer", "name": "Prix fondateur", "description": "39 EUR HT par mois pendant 12 mois pour les 30 premiers abonnés dont l'essai a commencé au plus tard le 28 février 2027.",
+                       {"@type": "Offer", "name": "Prix fondateur", "description": "Prix fondateur : 39 € HT/mois (46,80 € TTC) pendant 12 mois, réservé aux 30 premiers abonnés qui enregistrent leur carte et dont l'essai a commencé au plus tard le 28 février 2027. Ensuite 49 € HT/mois (58,80 € TTC), tarif standard.",
                         "priceSpecification": {"@type": "UnitPriceSpecification", "price": "39", "priceCurrency": "EUR", "valueAddedTaxIncluded": False, "billingDuration": "P1M"}, "validThrough": "2027-02-28"}]}
 
 with open(RACINE / 'index.html', encoding='utf-8') as f:
@@ -195,7 +195,8 @@ def page(m, toutes):
 {appel}
 </main>
 <footer class="pied"><div class="wrap"><div class="colonnes">{pied}</div>
-<p class="legal">Bras Droit IA est une marque de SCALINEA (EURL, France). Service réservé aux professionnels.</p><div class="links"></div></div></footer>
+<p class="legal">Bras Droit IA est une marque de SCALINEA (EURL, France). Service réservé aux professionnels.</p>
+<p class="legal"><small>Bras Droit IA et SCALINEA ne sont ni affiliés, ni partenaires, ni approuvés par Anthropic, Meta ou Google. Ces noms sont leurs marques.</small></p><div class="links"></div></div></footer>
 <script src="/suivi.js"></script>
 <script>(function(){{var S=window.bdiaSuivi||function(){{}};var p={json.dumps(m.get("suivi", "page_" + (url.strip("/").replace("/", "_") or "accueil")))};S(p);document.querySelectorAll('[data-cta]').forEach(function(a){{a.addEventListener('click',function(){{S(p+'_cta');}});}});}})();</script>
 <script src="/attente.js"></script>

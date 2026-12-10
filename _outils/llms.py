@@ -19,6 +19,6 @@ for nom, types in GROUPES:
     lignes += [f"- [{p.get('h1') or p['titre']}](https://brasdroitia.com{p['url']}) : {p['description']}" for p in lot]
 lignes.append('- [Générateur de relance de devis](https://brasdroitia.com/relance-devis/) : outil gratuit, message de relance prêt en 30 secondes.')
 t = (R / 'llms.txt').read_text()
-tete = t.split('\n## Pages')[0].rstrip()
+tete = re.split(r'\n## (?:Pages|Le service)\n', t)[0].rstrip()
 (R / 'llms.txt').write_text(tete + '\n' + '\n'.join(lignes) + '\n')
 print(len(pages), 'pages dans llms.txt')

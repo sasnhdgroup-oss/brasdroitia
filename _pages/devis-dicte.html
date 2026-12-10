@@ -1,7 +1,7 @@
-<!--{"url":"/devis-dicte/","type":"fonction","titre":"Devis dicté à la voix : votre devis artisan prêt en une minute","sur":"Fonction · Devis","h1":"Vous parlez, votre devis se met en forme",
-"description":"Dictez votre devis sur votre téléphone : il se met en forme à votre nom, avec les mentions obligatoires. Vous relisez chaque ligne, puis vous l'envoyez. Exemple.",
+<!--{"url":"/devis-dicte/","type":"fonction","titre":"Devis dicté à la voix : votre devis artisan mis en forme à votre nom","sur":"Fonction · Devis","h1":"Vous parlez, votre devis se met en forme",
+"description":"Dictez votre devis : il se met en forme à votre nom, avec la place des mentions obligatoires, à compléter et vérifier par vous. Vous relisez, puis vous l'envoyez.",
 "chapo":"Le devis du matin, fait dans le camion entre deux chantiers, au lieu d'y passer la soirée.",
-"definition":"Le <b>devis dicté</b> de Bras Droit IA vous permet de dire votre devis à voix haute sur votre téléphone. Le texte est mis en forme en devis PDF à votre nom, avec les mentions obligatoires et des blancs là où il manque une information. Vous relisez chaque ligne et chaque prix, puis vous l'envoyez. Seul le texte quitte votre téléphone, jamais le son.",
+"definition":"Le <b>devis dicté</b> de Bras Droit IA vous permet de dire votre devis à voix haute sur votre téléphone. Le texte est mis en forme en devis PDF à votre nom, avec les emplacements des mentions obligatoires prévus, à compléter et vérifier par vous, et des blancs là où il manque une information. Vous relisez chaque ligne et chaque prix, puis vous l'envoyez. Seul le texte quitte votre téléphone, jamais le son.",
 "fil":[["Fonctions","/fonctions/"],["Devis dicté","/devis-dicte/"]],"maj":"2026-12-10",
 "faq":[["Et si l'appli comprend mal un prix ?","Vous le voyez à la relecture. Chaque ligne et chaque prix se corrigent d'un geste. Le devis ne part jamais sans que vous l'ayez relu."],
 ["Ma voix est-elle enregistrée ?","Non. Votre téléphone transforme la voix en texte, avec la dictée du clavier ou du navigateur. Bras Droit IA reçoit seulement le texte, jamais le son."],
@@ -11,9 +11,9 @@
 <section class="bloc"><div class="wrap">
 <h2>Comment ça se passe</h2>
 <ol class="etapes">
-<li><b>Vous ouvrez la demande de votre client</b><span>Son nom, son adresse et son besoin sont déjà là, repris de sa fiche.</span></li>
+<li><b>Vous ouvrez la demande de votre client</b><span>Son nom, son code postal et son besoin sont déjà là, repris de sa fiche.</span></li>
 <li><b>Vous touchez le micro et vous parlez</b><span>Comme à un collègue : les fournitures, les heures, le déplacement, le taux de TVA.</span></li>
-<li><b>Le devis se met en forme</b><span>À votre nom, avec votre SIRET, vos mentions et votre taux horaire. Un blanc visible marque ce qui manque.</span></li>
+<li><b>Le devis se met en forme</b><span>À votre nom, avec votre SIRET, vos réglages et votre taux horaire. Un blanc visible marque ce qui manque : à vous de compléter et de vérifier.</span></li>
 <li><b>Vous relisez, vous corrigez, vous envoyez</b><span>Rien ne part avant votre relecture. Ensuite, la <a href="/relance-automatique-devis/">relance</a> est préparée à 3 jours.</span></li>
 </ol>
 <div class="exemple"><span class="etiquette">Exemple</span>
@@ -28,7 +28,7 @@
 <div class="fiche">
 <div><b>Plomberie Leroy</b><span>Paul Leroy, 12 rue des Lilas, 28000 Chartres · SIRET 000 000 000 00000 (fictif)</span></div>
 <div><b>Devis n° 2027-004</b><span>Établi le 14/01/2027 · Valable 1 mois · Devis gratuit</span></div>
-<div><b>Client</b><span>Mme Durand, 5 allée des Tilleuls, 28000 Chartres</span></div>
+<div><b>Client</b><span>Mme Durand, [adresse à compléter], 28000 Chartres</span></div>
 <div><b>Lieu des travaux</b><span>Même adresse, salle de bains</span></div>
 <div><b>Nature des travaux</b><span>Remplacement d'un chauffe-eau électrique qui fuit</span></div>
 </div>
@@ -56,7 +56,7 @@
 <thead><tr><th>Mention</th><th>D'où elle vient</th></tr></thead>
 <tbody>
 <tr><td>Date du devis, nom et adresse de l'entreprise</td><td>Vos réglages, remplis une fois</td></tr>
-<tr><td>Nom du client et lieu des travaux</td><td>La fiche de sa demande</td></tr>
+<tr><td>Nom du client et lieu des travaux</td><td>La fiche de sa demande (nom, code postal) ; l'adresse, par vous</td></tr>
 <tr><td>Nature précise des travaux</td><td>Votre dictée</td></tr>
 <tr><td>Détail de chaque prestation et produit : quantité, unité, prix</td><td>Votre dictée</td></tr>
 <tr><td>Taux horaire de main-d'œuvre TTC et décompte du temps</td><td>Vos réglages et votre dictée</td></tr>
@@ -76,7 +76,7 @@
 <h2>Votre voix reste sur votre téléphone</h2>
 <div class="texte">
 <p>La dictée se fait sur votre téléphone, par la reconnaissance vocale du navigateur ou du clavier. Bras Droit IA ne reçoit que le texte. Le son n'est jamais envoyé ni gardé.</p>
-<p>Le texte est ensuite mis en forme par l'IA. Elle range vos lignes, calcule les totaux et ajoute les mentions. Elle n'ajoute ni prix, ni quantité, ni délai que vous n'avez pas dits.</p>
+<p>Le texte est ensuite mis en forme par l'IA. Elle range vos lignes, calcule les totaux et prévoit la place des mentions, que vous complétez et vérifiez. Elle n'ajoute ni prix, ni quantité, ni délai que vous n'avez pas dits.</p>
 <p>Évitez de dicter des informations sensibles sur vos clients, comme leur santé : elles n'ont rien à faire sur un devis.</p>
 </div>
 </div></section>
@@ -84,7 +84,7 @@
 <section class="bloc"><div class="wrap">
 <div class="limites"><h3>Ce que l'outil ne fait pas</h3><ul>
 <li>Il ne fixe aucun prix et ne propose aucun tarif : tous les chiffres viennent de vous.</li>
-<li>Il ne vérifie pas que votre taux de TVA est le bon, ni que vos mentions couvrent un cas particulier.</li>
+<li>Il ne contrôle pas la conformité de votre devis, ni votre taux de TVA : s'il manque une information, il laisse un blanc.</li>
 <li>Il n'envoie rien sans votre relecture.</li>
 <li>Il ne remplace ni votre logiciel de facturation ni votre expert-comptable.</li>
 </ul>
