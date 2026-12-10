@@ -1,15 +1,20 @@
-// Inscription à la lettre « L'astuce du mardi » (Brevo, double confirmation par e-mail).
+// Inscriptions Brevo avec double confirmation par e-mail : lettre « L'astuce du mardi », guide artisans,
+// et liste d'attente de l'ouverture de Bras Droit V2 (accueil, 10/12/2026).
 // Variables d'environnement Netlify : BREVO_API_KEY (obligatoire), BREVO_MODELE_CONFIRMATION (id du modèle
-// d'e-mail de confirmation), BREVO_LISTE (id de la liste, défaut 3).
+// d'e-mail de confirmation de la lettre), BREVO_LISTE (id de la liste, défaut 3),
+// BREVO_LISTE_ATTENTE et BREVO_MODELE_ATTENTE (liste « Liste d'attente Bras Droit V2 » et son modèle de
+// confirmation « optin » : à créer dans Brevo puis à renseigner dans Netlify ; sans elles, la liste d'attente répond 503).
 import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 
 const LISTE = Number(process.env.BREVO_LISTE || 3);
 // Guide « 5 modèles de messages » pour artisans (15/11/2026) : liste Brevo 7, modèle de confirmation 12.
 const PARCOURS = {
-  lettre: { liste: LISTE, modele: () => Number(process.env.BREVO_MODELE_CONFIRMATION), retour: "https://brasdroitia.com/astuces/?inscription=ok", refus: "Cochez la case pour accepter de recevoir l'astuce du mardi." },
+  lettre: { liste: LISTE, modele: () => Number(process.env.BREVO_MODELE_CONFIRMATION), retour: "https://brasdroitia.com/guides/?inscription=ok", refus: "Cochez la case pour accepter de recevoir l'astuce du mardi." },
+  attente: { liste: Number(process.env.BREVO_LISTE_ATTENTE), modele: () => Number(process.env.BREVO_MODELE_ATTENTE), retour: "https://brasdroitia.com/merci.html?confirme=1", refus: "Inscription refusée." },
   artisans: { liste: 7, modele: () => 12, retour: "https://brasdroitia.com/guide-devis/modeles/?inscription=ok", refus: "Cochez la case pour recevoir le guide et nos astuces par e-mail." },
 };
+const metierPropre = (m) => String(m || "").replace(/[^\p{L} '-]/gu, "").trim().slice(0, 40);
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
@@ -20,10 +25,11 @@ export default async (req, context) => {
   if (e.site) return json({ ok: true, message: "Merci !" }); // champ piège pour les robots
   const email = String(e.email || "").trim().toLowerCase();
   if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(email)) return json({ ok: false, message: "Adresse e-mail invalide." }, 400);
-  const p = PARCOURS[e.liste === "artisans" ? "artisans" : "lettre"];
+  const p = PARCOURS[e.liste === "artisans" || e.liste === "attente" ? e.liste : "lettre"];
   if (e.consentement !== true) return json({ ok: false, message: p.refus }, 400);
-  if (!process.env.BREVO_API_KEY || !process.env.BREVO_MODELE_CONFIRMATION) {
-    return json({ ok: false, message: "Les inscriptions ouvrent très bientôt." }, 503);
+  if (!process.env.BREVO_API_KEY || !(p.liste > 0) || !(p.modele() > 0)) {
+    console.error("inscription : configuration Brevo absente pour", e.liste || "lettre");
+    return json({ ok: false, message: "L'inscription n'a pas pu aboutir. Écrivez-nous à contact@brasdroitia.com." }, 503);
   }
 
   // 3 inscriptions par jour et par visiteur (empreinte d'IP non conservée en clair).
@@ -52,7 +58,9 @@ export default async (req, context) => {
       includeListIds: [p.liste],
       templateId: p.modele(),
       redirectionUrl: p.retour,
-      attributes: Object.assign({ SOURCE: source, DATE_INSCRIPTION: jour, ETAPE_BIENVENUE: 0 },
+      attributes: p === PARCOURS.attente
+        ? { SOURCE: "attente-" + source, DATE_INSCRIPTION: jour, ...(metierPropre(e.metier) ? { METIER: metierPropre(e.metier) } : {}) }
+        : Object.assign({ SOURCE: source, DATE_INSCRIPTION: jour, ETAPE_BIENVENUE: 0 },
         p === PARCOURS.artisans ? { METIER: String(e.metier || "").replace(/[^\p{L} '-]/gu, "").slice(0, 40), SALARIES: String(e.salaries || "").replace(/[^0-9a-z+ -]/gi, "").slice(0, 12), ...(mobile ? { MOBILE: mobile, CONSENTEMENT_SMS: jour } : {}) } : {}),
     }),
   });

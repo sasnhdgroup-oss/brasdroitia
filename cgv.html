@@ -51,12 +51,13 @@ footer{max-width:760px;margin:0 auto;padding:30px 16px 60px;color:var(--muted);f
 footer a{color:var(--muted)}
 footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
 </style>
+<style>/* Étape 1 du 10/12/2026 : liens du menu et du pied de page d'au moins 48 px, badge Netlify masqué. */.menu a,footer .links a,footer p a,a.brand{display:inline-flex;align-items:center;min-height:48px}footer .links{gap:0 18px}#nl-badge-frame{display:none!important}</style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDXSWKZP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header><div class="bar">
  <a class="brand" href="/"><img src="logo.png" alt="">Bras Droit <span class="tag">IA</span></a>
- <nav class="menu" aria-label="Menu principal"><a href="/#service">Le service</a><a href="/#demo">Démonstration</a><a href="/#prix">Prix</a><a href="/relance-devis/" class="g">Relance de devis</a><a href="/guides/" class="g">Guides</a><a href="/astuces/" class="g">Astuces</a><a href="/#faq">FAQ</a></nav>
+ <nav class="menu" aria-label="Menu principal"><a href="/">Accueil</a><a href="/relance-devis/" class="g">Relance de devis</a><a href="/guides/" class="g">Guides</a></nav>
 </div></header>
 
 <main>
@@ -265,7 +266,6 @@ footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
   <a href="mentions-legales.html">Mentions légales</a>
   <a href="cgv.html">CGV</a>
   <a href="confidentialite.html">Confidentialité</a>
-  <a href="https://billing.stripe.com/p/login/00w14odWDdx7bTCfMP4gg00" rel="noopener">Résilier mon abonnement</a>
  </div>
 </footer>
 <script src="consent.js"></script>

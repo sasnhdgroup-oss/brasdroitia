@@ -122,13 +122,13 @@ var BDIA_TRACEURS = {
     if (document.getElementById('bdia-cmp')) return;
     var css = document.createElement('style');
     css.textContent =
-      '#bdia-cmp{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:560px;margin:0 auto;background:#0E1530;color:#F6F5F0;border:1px solid rgba(246,245,240,.18);border-radius:16px;padding:18px 18px 16px;font:15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45)}' +
-      '#bdia-cmp p{margin:0 0 12px}#bdia-cmp a{color:#D4FF3F}' +
+      // Style « à l'image d'Apple » (décision H9 du 10/12/2026) : carte blanche, un seul bleu, police système ; Refuser aussi visible qu'Accepter.
+      '#bdia-cmp{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:560px;margin:0 auto;background:#FFFFFF;color:#1D1D1F;border:1px solid #D2D2D7;border-radius:18px;padding:18px 18px 16px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.18)}' +
+      '#bdia-cmp p{margin:0 0 12px}#bdia-cmp a{color:#0071E3;display:inline-block;padding:6px 0}' +
       '#bdia-cmp .r{display:flex;gap:10px;flex-wrap:wrap}' +
-      '#bdia-cmp button{flex:1 1 140px;font:800 15px Inter,system-ui,sans-serif;border-radius:11px;padding:11px 14px;cursor:pointer;border:2px solid #D4FF3F;background:#D4FF3F;color:#0E1530}' +
-      '#bdia-cmp button.n{background:transparent;color:#F6F5F0;border-color:#F6F5F0}' +
-      // Mobile : bandeau compact, et posé au-dessus du badge Netlify (en bas à droite) pour ne pas cacher « Accepter ».
-      '@media (max-width:640px){#bdia-cmp{left:10px;right:10px;bottom:68px;padding:12px 14px;font-size:13px;line-height:1.4;border-radius:14px}#bdia-cmp p{margin:0 0 9px}#bdia-cmp button{padding:9px 12px;font-size:14px;flex-basis:120px}}';
+      '#bdia-cmp button{flex:1 1 140px;min-height:48px;font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;border-radius:12px;padding:11px 14px;cursor:pointer;border:2px solid #0071E3;background:#0071E3;color:#fff}' +
+      '#bdia-cmp button.n{background:#fff;color:#0071E3}' +
+      '@media (max-width:640px){#bdia-cmp{left:10px;right:10px;bottom:10px;padding:12px 14px;font-size:13px;line-height:1.4;border-radius:16px}#bdia-cmp p{margin:0 0 8px}#bdia-cmp button{font-size:15px;flex-basis:120px}}';
     document.head.appendChild(css);
     var d = document.createElement('div');
     d.id = 'bdia-cmp';
@@ -155,6 +155,8 @@ var BDIA_TRACEURS = {
   window.bdiaGererCookies = function () { if (actifs()) bandeau(); else alert('Ce site n\'utilise actuellement aucun cookie publicitaire.'); };
 
   function init() {
+    // Badge « Netlify » injecté par l'hébergeur : masqué (il recouvrait le texte au téléphone ; masquable hors offre gratuite).
+    var nb = document.createElement('style'); nb.textContent = '#nl-badge-frame{display:none!important}'; document.head.appendChild(nb);
     // Lien « Gérer les cookies » ajouté dans chaque pied de page.
     var liens = document.querySelector('footer .links');
     if (liens && !document.getElementById('bdia-gerer')) {

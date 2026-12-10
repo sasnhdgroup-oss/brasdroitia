@@ -62,3 +62,10 @@ header .wrap{gap:16px}
 .blog .t span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
 
 @media (max-width:560px){.cta .btn{display:block;text-align:center;margin:10px 0 0!important;white-space:normal}}
+
+/* Étape 1 du 10/12/2026 : cibles tactiles d'au moins 48 px (menu, bouton, pied de page) et badge Netlify masqué. */
+.menu a,footer .links a,.brand{display:inline-flex;align-items:center;min-height:48px}
+header .btn{display:inline-flex;align-items:center;min-height:48px}
+.cta .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+footer .links{gap:0 18px}
+#nl-badge-frame{display:none!important}

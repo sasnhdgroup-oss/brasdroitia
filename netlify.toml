@@ -82,15 +82,859 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Offre pilote à 99 € retirée le 27/11/2026 (décision d'Abdellah) : inscriptions en préparation, la page renvoie vers l'accueil.
+# Offre pilote retirée le 27/11/2026 (décision d'Abdellah) : redirection permanente vers l'accueil (étape 1 du 10/12/2026).
 [[redirects]]
   from = "/pilote/*"
-  to = "/#ouverture"
-  status = 302
+  to = "/"
+  status = 301
   force = true
 
 [[redirects]]
   from = "/pilote"
-  to = "/#ouverture"
-  status = 302
+  to = "/"
+  status = 301
+  force = true
+
+# Étape 1 du 10/12/2026 (tri SEO validé par Abdellah) : la rubrique Astuces est fusionnée dans Guides,
+# et l'astuce « devis en 4 lignes » rejoint le guide pilier de la relance de devis.
+[[redirects]]
+  from = "/astuces/devis-resume-4-lignes-telephone/*"
+  to = "/guides/relancer-un-devis/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/astuces"
+  to = "/guides/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/astuces/rss.xml"
+  to = "/guides/"
+  status = 301
+  force = true
+
+# Étape 1 du 10/12/2026 : 137 guides et astuces retirés (hors cible artisans, voir
+# nhd-qg/livrables/scalinea/bras-droit-ia-site/etape1/LOT-GUIDES.md). Code 410 « disparue définitivement ».
+[[redirects]]
+  from = "/guides/message-remerciement-client/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/exemple-reponse-avis-google-positif/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/texte-promotionnel-exemple/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/dimension-post-facebook-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/photo-avant-apres-facebook/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/publier-facebook-et-instagram-en-meme-temps/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idees-promotion-magasin/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idee-post-linkedin-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/statistiques-instagram-professionnel/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/carte-de-visite-virtuelle/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/publication-instagram-format-mixte/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/sondage-instagram-idees/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/meta-business-suite-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/musique-video-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/page-facebook-professionnelle/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/publication-instagram-texte/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/avis-google-diffamation/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/coin-photo-instagrammable-commerce/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/publication-facebook-avec-ia/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/publicite-auto-ecole/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/faire-connaitre-son-entreprise-localement/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/story-facebook-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/remerciement-avis-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/faux-avis-google-que-faire/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/creer-contenu-instagram-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idee-post-facebook-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idee-story-instagram-immobilier/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/story-instagram-duree-format/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/chatgpt-entreprise-confidentialite/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/duree-reel-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/fiche-google-photo-en-attente/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idee-feed-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/publicite-instagram-non-diffusee/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/questionnaire-satisfaction-client-exemple/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/fiche-google-suspendue/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/passer-compte-professionnel-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idees-posts-auto-ecole/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/logo-avis-google-site/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/reel-instagram-c-est-quoi/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/publier-instagram-le-dimanche/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/astuces/photo-avant-apres/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/flyer-commerce-exemple/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idee-publication-noel-commerce/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/marketing-local-digital/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/hashtag-instagram-visibilite/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/post-google-my-business-exemples/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/astuces/epingler-publications-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/debuter-instagram-professionnel/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/fidelisation-client-exemple/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idee-post-instagram-immobilier/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/threads-instagram-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/canva-ia/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/carrousel-instagram-exemple/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/lien-en-bio-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/reels-d-essai-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/reponse-avis-google-auto-ecole/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/astuces/horaires-exceptionnels-fiche-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/attirer-clients-magasin/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idee-publication-facebook-immobilier/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/calendrier-editorial-reseaux-sociaux/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/carte-de-visite-professionnelle/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idee-post-instagram-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idees-posts-instagram-coiffeur/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/laisser-avis-google-sans-compte/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/reels-facebook-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/supprimer-avis-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/fiche-google-sans-adresse/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/ia-pour-agent-immobilier/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/repondre-avis-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/voir-avis-google-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/whatsapp-business-ordinateur/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/ajouter-entreprise-google-maps/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/avoir-plus-avis-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/bio-instagram-professionnel/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/calendrier-marketing-decembre/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/communication-reseaux-sociaux-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/epingler-commentaire-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/google-business-profile-gratuit/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idees-posts-estheticienne/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idees-reels-instagram-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/legende-instagram-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/plaque-nfc-avis-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/repondre-avis-google-ia/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/repondre-avis-negatif-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/reponse-avis-google-coiffeur/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/trouver-des-mandats-immobilier/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/video-fiche-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/chatgpt-annonce-immobiliere/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/combien-de-publications-par-semaine/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/fiche-google-napparait-pas/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idee-story-instagram-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idees-posts-garage-automobile/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/logo-entreprise-ia/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/meilleure-heure-publier-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/photo-produit-ia/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/programmer-post-google-my-business/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/reponse-avis-google-agence-immobiliere/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/whatsapp-business-professionnel/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/astuces/instructions-personnalisees-chatgpt/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/avis-google-une-etoile-sans-commentaire/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/black-friday-petit-commerce/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/boutique-instagram-commerce-manager/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/canva-reseaux-sociaux-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/carte-cadeau-commerce/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/community-manager-ou-ia/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/community-manager-prix/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/creer-contenu-avec-ia/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/groupe-facebook-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/hashtags-coiffeur/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/hashtags-immobilier/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/ia-pour-garage-automobile/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idees-posts-barbier/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/idees-posts-coach-sportif/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/marketing-immobilier-reseaux-sociaux/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/newsletter-entreprise-exemple/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/notes-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/photo-profil-instagram-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/photos-fiche-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/pinterest-pour-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/post-collaboration-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/post-reseaux-sociaux-exemple/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/prix-publicite-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/programmer-publication-facebook/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/programmer-publication-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/programmer-story-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/qr-code-avis-google/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/qr-code-menu-restaurant/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/reponse-avis-google-garage/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/reponse-avis-google-restaurant/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/story-instagram-plusieurs-photos/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/tiktok-pour-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/guides/video-pour-entreprise/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/astuces/partager-avis-google-instagram/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/astuces/photos-smartphone-pro/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/astuces/post-google-chaque-semaine/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/astuces/repondre-avis-google-3-regles/*"
+  to = "/404.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/astuces/texte-alternatif-instagram/*"
+  to = "/404.html"
+  status = 410
   force = true
