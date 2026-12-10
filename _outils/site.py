@@ -13,15 +13,15 @@ SITE = 'https://brasdroitia.com'
 OUVERT = False  # jour de l'ouverture : True, et LIEN_APPLI ci-dessous ; le bouton passe de « Être prévenu » à « Essayer 14 jours »
 LIEN_APPLI = 'https://app.brasdroitia.com/'
 
-MENU = [('Le service', '/comment-ca-marche/'), ('Fonctions', '/fonctions/'), ('Métiers', '/metiers/'), ('Tarifs', '/tarifs/'), ('Ressources', '/guides/'), ('L\'entreprise', '/qui-sommes-nous/')]
+MENU = [('Comment ça marche', '/comment-ca-marche/'), ('Fonctions', '/fonctions/'), ('Métiers', '/metiers/'), ('Tarifs', '/tarifs/'), ('Guides', '/guides/'), ('L\'entreprise', '/qui-sommes-nous/')]
 PIED = [
     ('Le service', [('Comment ça marche', '/comment-ca-marche/'), ('Toutes les fonctions', '/fonctions/'), ('Page de demande et assistant IA', '/assistant-ia-artisan/'), ('Devis dicté', '/devis-dicte/'),
                    ('Relance des devis', '/relance-automatique-devis/'), ('Relance des impayés', '/relance-facture-impayee/'), ('Avis Google', '/avis-google-artisan/')]),
     ('Métiers', [('Tous les métiers', '/metiers/'), ('Plombier', '/plombier/'), ('Électricien', '/electricien/'), ('Chauffagiste', '/chauffagiste/'), ('Serrurier', '/serrurier/'), ('Couvreur', '/couvreur/'), ('Climaticien', '/climaticien/'), ('Maçon', '/macon/'), ('Menuisier', '/menuisier/'), ('Peintre', '/peintre/')]),
-    ('Ressources', [('Tous les guides', '/guides/'), ('Ne plus rater d\'appels', '/ne-plus-rater-appels/'), ('Relancer un devis', '/guides/relancer-un-devis/'),
+    ('Guides', [('Tous les guides', '/guides/'), ('Ne plus rater d\'appels', '/ne-plus-rater-appels/'), ('Relancer un devis', '/guides/relancer-un-devis/'),
                     ('Page de demande de devis', '/guides/page-demande-devis-artisan/'), ('Fiche Google', '/guides/fiche-google-artisan/'), ('Choisir son logiciel', '/guides/logiciel-artisan-choisir/'), ('Générateur de relance', '/relance-devis/'), ('Modèle de devis', '/outils/modele-devis-artisan/'), ('Calcul de la TVA des travaux', '/outils/calcul-tva-travaux/')]),
     ('Bras Droit IA', [('Tarifs', '/tarifs/'), ('Questions fréquentes', '/faq/'), ('Sécurité des données', '/securite-donnees/'), ('Qui sommes-nous', '/qui-sommes-nous/'),
-                       ('Mentions légales', '/mentions-legales.html'), ('CGV', '/cgv.html'), ('Confidentialité', '/confidentialite.html'), ('contact@brasdroitia.com', 'mailto:contact@brasdroitia.com')]),
+                       ('Mentions légales', '/mentions-legales.html'), ('CGV', '/cgv.html'), ('Confidentialité', '/confidentialite.html'), ('Nous écrire', 'mailto:contact@brasdroitia.com')]),
 ]
 METIERS = ['Plombier', 'Chauffagiste', 'Électricien', 'Serrurier', 'Climaticien', 'Vitrier', 'Maçon', 'Peintre', 'Menuisier', 'Carreleur', 'Couvreur', 'Plaquiste', 'Autre métier du bâtiment']
 
@@ -43,6 +43,24 @@ TETE_SUIVI = re.search(r'<!-- Consentement par défaut.*?</script>\s*<script>\(f
 
 E = lambda s: html.escape(s, quote=True)
 
+
+def etiqueter_tableaux(html):
+    """Ajoute data-label (titre de colonne) à chaque cellule, pour l'affichage en cartes sur téléphone."""
+    def un(tab):
+        tete = re.search(r'<thead>(.*?)</thead>', tab, re.S)
+        if not tete: return tab
+        titres = [re.sub(r'<[^>]+>', '', x).strip().replace('"', '&quot;') for x in re.findall(r'<th[^>]*>(.*?)</th>', tete.group(1), re.S)]
+        def ligne(tr):
+            i = [0]
+            def cell(c):
+                lab = titres[i[0]] if i[0] < len(titres) else ''
+                i[0] += 1
+                return f'<{c.group(1)} data-label="{lab}"{c.group(2)}>'
+            return re.sub(r'<(td|th)(\b[^>]*)>', cell, tr.group(0))
+        corps = re.search(r'<tbody>.*?</tbody>', tab, re.S)
+        if not corps: return tab
+        return tab.replace(corps.group(0), re.sub(r'<tr\b.*?</tr>', ligne, corps.group(0), flags=re.S))
+    return re.sub(r'<table\b.*?</table>', lambda m: un(m.group(0)), html, flags=re.S)
 
 def lire(p):
     t = p.read_text(encoding='utf-8')
@@ -104,6 +122,7 @@ def page(m, toutes):
         faq_html = '<section class="bloc" id="questions"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">' + ''.join(
             f'<details><summary>{E(q)}</summary><div><p>{r}</p></div></details>' for q, r in faq) + '</div></div></section>'
     corps = m['corps'].replace('{{DEFINITION}}', f'<p class="definition">{m.get("definition", "")}</p>').replace('{{PRIX}}', PRIX).replace('{{BOUTON}}', bouton('corps')).replace('{{ATTENTE}}', formulaire(url.strip('/') or 'accueil'))
+    corps = etiqueter_tableaux(corps)
     appel = '' if m.get('sans_appel') or '{{ATTENTE}}' in m['corps'] else f'''<section class="bloc"><div class="wrap"><div class="appel">
 <h2>{E(m.get("appel_titre", "Aucune demande perdue, même les mains prises"))}</h2>
 <p>{m.get("appel_texte", "Bras Droit IA ouvre en janvier 2027. Laissez votre e-mail : vous serez prévenu en premier, avec le prix fondateur pour les 30 premiers.")}</p>

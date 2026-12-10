@@ -198,3 +198,17 @@ main,section,.wrap{min-width:0}
 .section-titre a{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:899px){.accroche h1{font-size:31px;line-height:1.12}.accroche .chapo{font-size:18px}}
 .fiche span{overflow-wrap:anywhere}
+/* Relecture UX du 10/12 : menu sans glissement sur téléphone, tableaux en cartes, lien secondaire */
+@media(max-width:760px){
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0}
+.menu a{white-space:normal;justify-content:center;text-align:center;font-size:14px;line-height:1.2;min-height:48px}
+.tableau{overflow:visible}
+.tableau table,.tableau tbody,.tableau tr,.tableau td,.tableau th{display:block;width:100%}
+.tableau thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tableau tr{border-bottom:1px solid var(--ligne);padding:10px 14px}
+.tableau tbody td,.tableau tbody th{border:0;padding:3px 0;text-align:left}
+.tableau tbody td[data-label]:not([data-label=""])::before,.tableau tbody th[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-weight:600;font-size:14px;color:var(--doux)}
+}
+.lien-simple{display:inline-flex;align-items:center;min-height:48px;color:var(--bleu);font-size:16px;text-decoration:underline}
+.pied a[href^="mailto:"]{word-break:keep-all}
+.piliers li a,.carte ul li a{display:inline-flex;align-items:center;min-height:44px}
