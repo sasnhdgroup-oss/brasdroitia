@@ -128,7 +128,7 @@ var BDIA_TRACEURS = {
       '#bdia-cmp .r{display:flex;gap:10px;flex-wrap:wrap}' +
       '#bdia-cmp button{flex:1 1 140px;min-height:48px;font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;border-radius:12px;padding:11px 14px;cursor:pointer;border:2px solid #0071E3;background:#0071E3;color:#fff}' +
       '#bdia-cmp button.n{background:#fff;color:#0071E3}' +
-      '@media (max-width:640px){#bdia-cmp{left:10px;right:10px;bottom:10px;padding:12px 14px;font-size:13px;line-height:1.4;border-radius:16px}#bdia-cmp p{margin:0 0 8px}#bdia-cmp button{font-size:15px;flex-basis:120px}}';
+      '@media (max-width:640px){#bdia-cmp{left:10px;right:10px;bottom:10px;padding:12px 14px;font-size:13px;line-height:1.4;border-radius:16px}#bdia-cmp p{margin:0 0 8px}#bdia-cmp p b,#bdia-cmp p br{display:none}#bdia-cmp button{font-size:15px;flex-basis:120px}}';
     document.head.appendChild(css);
     var d = document.createElement('div');
     d.id = 'bdia-cmp';

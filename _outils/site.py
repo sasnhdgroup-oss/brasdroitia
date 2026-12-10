@@ -57,8 +57,8 @@ def lire(p):
 
 def bouton(cta):
     if OUVERT:
-        return f'<a class="btn" href="{LIEN_APPLI}" data-cta="{cta}">Essayer<span class="long"> 14 jours gratuits</span></a>'
-    return f'<a class="btn" href="#attente" data-cta="{cta}">Être prévenu<span class="long"> de l\'ouverture</span></a>'
+        return f'<a class="btn" href="{LIEN_APPLI}" data-cta="{cta}">Essayer<span class="long">&nbsp;14 jours gratuits</span></a>'
+    return f'<a class="btn" href="#attente" data-cta="{cta}">Être prévenu<span class="long">&nbsp;de l\'ouverture</span></a>'
 
 
 def formulaire(source):
