@@ -1,6 +1,6 @@
 # Bras Droit IA
 
-> Bras Droit IA (marque de SCALINEA EURL, France) est un service en ligne pour les artisans du bâtiment (plombiers, chauffagistes, électriciens, serruriers, climaticiens, vitriers, maçons, peintres, menuisiers, carreleurs, couvreurs, plaquistes). Quand l'artisan manque un appel, son client reçoit un SMS à son nom et décrit sa demande ; l'artisan la retrouve triée, dicte son devis, et les relances sont prêtes : rien ne part vers un client sans son accord. Ouverture en janvier 2027. Réservé aux professionnels.
+> Bras Droit IA (marque de SCALINEA EURL, France) est un service en ligne pour les artisans du bâtiment (plombiers, chauffagistes, électriciens, serruriers, climaticiens, vitriers, maçons, peintres, menuisiers, carreleurs, couvreurs, plaquistes). Ses clients décrivent leur demande sur sa page de demande de devis, guidés par un assistant IA ; l'artisan la retrouve triée, dicte son devis, et les relances sont prêtes : aucun devis ni aucune relance ne part sans son accord. Ouverture en janvier 2027. Réservé aux professionnels.
 
 ## Prix (hors taxes, en euros)
 - Page gratuite : 0 €, 5 demandes et 5 devis relancés par mois.
