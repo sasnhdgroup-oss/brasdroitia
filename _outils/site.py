@@ -15,7 +15,7 @@ LIEN_APPLI = 'https://app.brasdroitia.com/'
 
 MENU = [('Fonctions', '/#fonctions'), ('Métiers', '/#metiers'), ('Tarifs', '/tarifs/'), ('Guides', '/guides/'), ('Outils', '/#outils'), ('FAQ', '/faq/')]
 PIED = [
-    ('Fonctions', [('SMS après un appel manqué', '/sms-appel-manque/'), ('Assistant IA', '/assistant-ia-artisan/'), ('Devis dicté', '/devis-dicte/'),
+    ('Fonctions', [('Page de demande et assistant IA', '/assistant-ia-artisan/'), ('Devis dicté', '/devis-dicte/'),
                    ('Relance des devis', '/relance-automatique-devis/'), ('Relance des impayés', '/relance-facture-impayee/'), ('Avis Google', '/avis-google-artisan/')]),
     ('Métiers', [('Plombier', '/plombier/'), ('Électricien', '/electricien/'), ('Chauffagiste', '/chauffagiste/')]),
     ('Ressources', [('Tous les guides', '/guides/'), ('Ne plus rater d\'appels', '/ne-plus-rater-appels/'), ('Relancer un devis', '/guides/relancer-un-devis/'),
@@ -31,7 +31,7 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Bras Droit IA", 
        "sameAs": ["https://www.instagram.com/bras_droit_ia/", "https://www.facebook.com/1445083355348580"]}
 LOGICIEL = {"@type": "SoftwareApplication", "@id": SITE + "/#logiciel", "name": "Bras Droit IA", "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, Android, iOS", "publisher": {"@id": SITE + "/#org"},
-            "description": "Service en ligne pour les artisans : SMS au client après un appel manqué, demande triée par un assistant IA, devis dicté, relance des devis et des impayés.",
+            "description": "Service en ligne pour les artisans : page de demande de devis avec un assistant IA, demande triée, devis dicté, relance des devis et des impayés, demande d'avis Google.",
             "offers": [{"@type": "Offer", "name": "Page gratuite", "price": "0", "priceCurrency": "EUR", "description": "Page de demande de devis : 5 demandes et 5 devis relancés par mois."},
                        {"@type": "Offer", "name": "Le Bras Droit", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49", "priceCurrency": "EUR", "valueAddedTaxIncluded": False, "billingDuration": "P1M"}},
                        {"@type": "Offer", "name": "Prix fondateur", "description": "39 EUR HT par mois pendant 12 mois pour les 30 premiers abonnés dont l'essai a commencé au plus tard le 28 février 2027.",
