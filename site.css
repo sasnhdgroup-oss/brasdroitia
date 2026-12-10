@@ -197,3 +197,4 @@ main,section,.wrap{min-width:0}
 .section-titre{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
 .section-titre a{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:899px){.accroche h1{font-size:31px;line-height:1.12}.accroche .chapo{font-size:18px}}
+.fiche span{overflow-wrap:anywhere}
