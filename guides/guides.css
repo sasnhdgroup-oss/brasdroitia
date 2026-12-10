@@ -69,3 +69,25 @@ header .btn{display:inline-flex;align-items:center;min-height:48px}
 .cta .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px}
 footer .links{gap:0 18px}
 #nl-badge-frame{display:none!important}
+
+/* Charte « Apple » (décision d'Abdellah du 10/12/2026, fiche H9) : remplace le bleu nuit et le vert des guides.
+   Mêmes valeurs que l'appli (src/charte.js) : fond #F5F5F7, cartes blanches, texte #1D1D1F / #515154, un seul bleu #0071E3, police du système. */
+:root{--navy:#1D1D1F;--navy2:#1D1D1F;--lime:#0071E3;--cream:#F5F5F7;--ink:#1D1D1F;--muted:#515154;--line:#D2D2D7}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#F5F5F7;color:#1D1D1F}
+a{color:#0071E3}
+header{background:#FFFFFF;color:#1D1D1F;border-bottom:1px solid #D2D2D7}
+.brand,.menu a{color:#1D1D1F}
+.tag,.cat{background:#E8F1FC;color:#0058B9}
+.btn{background:#0071E3;color:#FFFFFF;border-radius:14px;font-weight:600}
+.btn:hover{background:#0058B9}
+.chapo{color:#515154}
+.modele{border-left-color:#0071E3}
+.astuce{background:#E8F1FC}
+th{background:#F5F5F7}
+.cta{background:#FFFFFF;color:#1D1D1F;border:1px solid #D2D2D7;border-radius:20px}
+.cta h2{color:#1D1D1F}
+.cta p{color:#515154}
+.cta .btn.ghost{color:#0071E3;border-color:#0071E3}
+footer{background:#F5F5F7;color:#515154;border-top:1px solid #D2D2D7}
+footer a{color:#515154}
+.sommaire,.blog li,table{border-radius:14px}

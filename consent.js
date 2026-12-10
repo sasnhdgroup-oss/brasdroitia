@@ -135,7 +135,7 @@ var BDIA_TRACEURS = {
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Votre choix sur les cookies');
     d.innerHTML =
-      '<p><b>Cookies de mesure et publicitaires</b><br>Avec votre accord, nous utilisons des cookies de mesure d\'audience (Google Analytics) et les traceurs de Meta, TikTok et Google pour mesurer la fréquentation du site et l\'efficacité de nos publicités. Refuser n\'a aucune conséquence sur votre visite. <a href="/confidentialite.html#cookies">En savoir plus</a></p>' +
+      '<p><b>Cookies de mesure et publicitaires</b><br>Avec votre accord, nous mesurons les visites et nos publicités (Google, Meta, TikTok). Refuser ne change rien à votre visite. <a href="/confidentialite.html#cookies">En savoir plus</a></p>' +
       '<div class="r"><button type="button" class="n" data-c="0">Refuser</button><button type="button" data-c="1">Accepter</button></div>';
     d.addEventListener('click', function (e) {
       var v = e.target.getAttribute && e.target.getAttribute('data-c');

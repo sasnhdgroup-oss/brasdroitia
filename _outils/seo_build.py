@@ -93,7 +93,7 @@ hub = tete + f'''<style>.hub{{list-style:none;padding:0}}.hub li{{padding:12px 0
 </ul>
 <div class="cta">
  <h2>Aucune demande perdue.</h2>
- <p>Bras Droit IA, pour les artisans : quand vous ne décrochez pas, votre client reçoit un SMS à votre nom. Sa demande arrive triée, vous dictez le devis, les relances sont prêtes et rien ne part sans votre accord. Ouverture en janvier 2027 : page gratuite à 0 €, ou Le Bras Droit à 49 € HT par mois (39 € HT pendant 12 mois pour les 30 premiers, offre valable jusqu'au 28/02/2027), 14 jours gratuits sans carte bancaire.</p>
+ <p>Bras Droit IA, pour les artisans : quand vous ne décrochez pas, votre client reçoit un SMS à votre nom. Sa demande arrive triée, vous dictez le devis, les relances sont prêtes et rien ne part sans votre accord. Ouverture en janvier 2027 : page gratuite à 0 €, ou Le Bras Droit à 49 € HT par mois (58,80 € TTC) ; prix fondateur 39 € HT/mois (46,80 € TTC) pendant 12 mois pour les 30 premiers abonnés dont l'essai a commencé au plus tard le 28 février 2027 ; 14 jours gratuits sans carte bancaire.</p>
  <a class="btn" href="/#attente">Être prévenu de l'ouverture</a>
 </div>
 </article>
@@ -152,7 +152,7 @@ res = ''.join(f'- [{infos(u)[0]}]({SITE}{u}): {infos(u)[1]}\n' for u, _, _ in ur
 ## Prix (hors taxes, en euros)
 - Page gratuite : 0 €, 5 demandes et 5 devis relancés par mois.
 - Le Bras Droit : 49 € HT par mois (58,80 € TTC). Offre de lancement : 39 € HT par mois (46,80 € TTC) pendant 12 mois pour les 30 premiers abonnés, valable jusqu'au 28/02/2027.
-- 14 jours gratuits, sans carte bancaire ; 1er mois remboursé ; sans engagement.
+- 14 jours gratuits, sans carte bancaire ; 1er mois remboursé si l'on arrête dans les 30 jours, une fois par entreprise ; sans engagement.
 
 ## Pages
 - [Accueil et liste d'attente]({SITE}/): le service, les prix, l'inscription pour être prévenu de l'ouverture.

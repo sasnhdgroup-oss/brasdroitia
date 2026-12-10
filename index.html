@@ -67,6 +67,10 @@ section{margin-top:30px}
 .offre .px small{font-size:17px;font-weight:600;color:var(--doux);letter-spacing:0}
 .offre p{color:var(--doux);font-size:16px;margin-top:6px}
 .offre .lancement{color:var(--texte);font-weight:600}
+.offre .px2{font-size:26px;display:flex;flex-wrap:wrap;gap:0 12px}
+.offre .px2 span{white-space:nowrap}
+.offre .lancement{font-size:15px;line-height:1.45;margin-top:10px}
+.offre .tva{font-size:14px;color:var(--doux);margin-top:6px}
 .plus{list-style:none;display:grid;gap:8px;margin-top:14px}
 .plus li{background:var(--carte);border-radius:14px;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
 .plus li::before{content:"";flex:0 0 18px;height:18px;border-radius:50%;background:var(--bleu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
@@ -88,7 +92,7 @@ footer .links a{display:inline-flex;align-items:center;min-height:48px;color:var
 <div class="hero">
 <p class="sur">Pour les artisans du bâtiment</p>
 <h1>Aucune demande perdue.</h1>
-<p class="sous">Même quand vous avez les mains prises.</p>
+<p class="sous">Appels manqués, devis, relances : même quand vous avez les mains prises.</p>
 </div>
 
 <div class="carte" id="attente">
@@ -107,14 +111,14 @@ footer .links a{display:inline-flex;align-items:center;min-height:48px;color:var
 <button class="btn" type="submit" id="envoyer">Être prévenu</button>
 <p class="msg" id="msg" role="status" aria-live="polite"></p>
 </form>
-<p class="aide">Désinscription en un clic. <a href="/confidentialite.html">Confidentialité</a></p>
+<p class="aide">En touchant « Être prévenu », vous acceptez que SCALINEA (Bras Droit IA) vous écrive par e-mail pour l'ouverture et l'offre de lancement. Désinscription en un clic. <a href="/confidentialite.html">Confidentialité</a></p>
 </div>
 
 <section aria-labelledby="t-quoi">
 <h2 class="titre" id="t-quoi">Ce que fait votre Bras Droit</h2>
 <ol class="etapes">
 <li><span class="num" aria-hidden="true">1</span><div><b>Appel manqué ? SMS envoyé.</b><span>Votre client reçoit un SMS à votre nom.</span></div></li>
-<li><span class="num" aria-hidden="true">2</span><div><b>Sa demande arrive triée.</b><span>Il décrit son besoin, photos comprises.</span></div></li>
+<li><span class="num" aria-hidden="true">2</span><div><b>Sa demande arrive triée.</b><span>Un assistant IA pose les questions à votre client et reçoit ses photos.</span></div></li>
 <li><span class="num" aria-hidden="true">3</span><div><b>Vous dictez le devis.</b><span>Vous parlez, le devis se prépare.</span></div></li>
 <li><span class="num" aria-hidden="true">4</span><div><b>Vos devis sont relancés.</b><span>Rien ne part sans votre accord.</span></div></li>
 </ol>
@@ -124,21 +128,21 @@ footer .links a{display:inline-flex;align-items:center;min-height:48px;color:var
 <h2 class="titre" id="t-prix">Les prix</h2>
 <div class="offres">
 <div class="offre">
-<p class="nom">Ma page gratuite</p>
+<p class="nom">Version gratuite</p>
 <p class="px">0 €</p>
-<p>5 demandes et 5 devis relancés par mois.</p>
+<p>Votre page de demande de devis : 5 demandes et 5 devis relancés par mois.</p>
 </div>
 <div class="offre">
 <p class="nom">Le Bras Droit</p>
-<p class="px">49 € <small>HT/mois</small></p>
-<p>Soit 58,80 € TTC. Tout compris.</p>
-<p class="lancement">30 premiers : 39 € HT/mois pendant 12 mois.</p>
-<p>Soit 46,80 € TTC. Offre valable jusqu'au 28/02/2027.</p>
+<p class="px px2"><span>49 € HT</span> <span>58,80 € TTC</span></p>
+<p>Par mois.</p>
+<p class="lancement">Prix fondateur : 39 € HT/mois (46,80 € TTC) pendant 12 mois, réservé aux 30 premiers abonnés qui enregistrent leur carte et dont l'essai a commencé au plus tard le 28 février 2027. Ensuite 49 € HT/mois (58,80 € TTC), tarif standard.</p>
+<p class="tva">Si vous êtes en franchise de TVA, vous payez le prix TTC. Conditions complètes publiées à l'ouverture, avant toute inscription.</p>
 </div>
 </div>
 <ul class="plus">
 <li>14 jours gratuits, sans carte bancaire</li>
-<li>1er mois remboursé</li>
+<li>1er mois remboursé si vous arrêtez dans les 30 jours, une fois par entreprise</li>
 <li>Sans engagement</li>
 </ul>
 <div class="fin"><a class="btn" href="#attente" data-cta="prix">Être prévenu de l'ouverture</a></div>
