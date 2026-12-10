@@ -13,7 +13,7 @@ SITE = 'https://brasdroitia.com'
 OUVERT = False  # jour de l'ouverture : True, et LIEN_APPLI ci-dessous ; le bouton passe de « Être prévenu » à « Essayer 14 jours »
 LIEN_APPLI = 'https://app.brasdroitia.com/'
 
-MENU = [('Fonctions', '/#fonctions'), ('Métiers', '/#metiers'), ('Tarifs', '/tarifs/'), ('Guides', '/guides/'), ('Outils gratuits', '/#outils'), ('FAQ', '/faq/')]
+MENU = [('Fonctions', '/#fonctions'), ('Métiers', '/#metiers'), ('Tarifs', '/tarifs/'), ('Guides', '/guides/'), ('Outils', '/#outils'), ('FAQ', '/faq/')]
 PIED = [
     ('Fonctions', [('SMS après un appel manqué', '/sms-appel-manque/'), ('Assistant IA', '/assistant-ia-artisan/'), ('Devis dicté', '/devis-dicte/'),
                    ('Relance des devis', '/relance-automatique-devis/'), ('Relance des impayés', '/relance-facture-impayee/'), ('Avis Google', '/avis-google-artisan/')]),
@@ -57,8 +57,8 @@ def lire(p):
 
 def bouton(cta):
     if OUVERT:
-        return f'<a class="btn" href="{LIEN_APPLI}" data-cta="{cta}">Essayer 14 jours gratuits</a>'
-    return f'<a class="btn" href="#attente" data-cta="{cta}">Être prévenu de l\'ouverture</a>'
+        return f'<a class="btn" href="{LIEN_APPLI}" data-cta="{cta}">Essayer<span class="long"> 14 jours gratuits</span></a>'
+    return f'<a class="btn" href="#attente" data-cta="{cta}">Être prévenu<span class="long"> de l\'ouverture</span></a>'
 
 
 def formulaire(source):
@@ -103,7 +103,7 @@ def page(m, toutes):
     if faq:
         faq_html = '<section class="bloc" id="questions"><div class="wrap"><h2>Questions fréquentes</h2><div class="faq">' + ''.join(
             f'<details><summary>{E(q)}</summary><div><p>{r}</p></div></details>' for q, r in faq) + '</div></div></section>'
-    corps = m['corps'].replace('{{PRIX}}', PRIX).replace('{{BOUTON}}', bouton('corps')).replace('{{ATTENTE}}', formulaire(url.strip('/') or 'accueil'))
+    corps = m['corps'].replace('{{DEFINITION}}', f'<p class="definition">{m.get("definition", "")}</p>').replace('{{PRIX}}', PRIX).replace('{{BOUTON}}', bouton('corps')).replace('{{ATTENTE}}', formulaire(url.strip('/') or 'accueil'))
     appel = '' if m.get('sans_appel') or '{{ATTENTE}}' in m['corps'] else f'''<section class="bloc"><div class="wrap"><div class="appel">
 <h2>{E(m.get("appel_titre", "Aucune demande perdue, même les mains prises"))}</h2>
 <p>{m.get("appel_texte", "Bras Droit IA ouvre en janvier 2027. Laissez votre e-mail : vous serez prévenu en premier, avec le prix fondateur pour les 30 premiers.")}</p>
@@ -117,7 +117,7 @@ def page(m, toutes):
 {f'<p class="sur">{E(m["sur"])}</p>' if m.get("sur") else ''}
 <h1>{m["h1"]}</h1>
 {f'<p class="chapo">{m["chapo"]}</p>' if m.get("chapo") else ''}
-{f'<p class="definition">{m["definition"]}</p>' if m.get("definition") else ''}
+{f'<p class="definition">{m["definition"]}</p>' if m.get("definition") and not m.get("definition_bas") else ''}
 {'' if m.get("sans_maj") else f'<p class="maj">Mis à jour le {jj}</p>'}
 {f'<div class="actions">{bouton("haut")}</div>' if m.get("bouton_haut", True) and not m.get("sans_appel") else ''}
 </div></section>'''

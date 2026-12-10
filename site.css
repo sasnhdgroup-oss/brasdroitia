@@ -19,7 +19,7 @@ img{max-width:100%;height:auto}
 .menu a{display:inline-flex;align-items:center;min-height:48px;color:var(--texte);text-decoration:none;font-size:15px}
 .menu a:hover,.menu a[aria-current=page]{color:var(--bleu)}
 .entete .btn{width:auto;min-height:44px;font-size:15px;padding:8px 16px;border-radius:999px}
-@media(max-width:760px){.menu{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:0 18px;padding-bottom:2px;-webkit-overflow-scrolling:touch}.menu a{white-space:nowrap}}
+@media(max-width:760px){.entete .long{display:none}.entete .btn{order:2}.menu{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:0 18px;padding-bottom:2px;-webkit-overflow-scrolling:touch}.menu a{white-space:nowrap}}
 
 /* Boutons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border:0;border-radius:var(--rb);background:var(--bleu);color:#fff;font:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
