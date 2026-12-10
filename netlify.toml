@@ -958,3 +958,22 @@
   to = "/ne-plus-rater-appels/"
   status = 301
   force = true
+
+# Mêmes redirections pour les adresses sans barre finale.
+[[redirects]]
+  from = "/sms-appel-manque"
+  to = "/ne-plus-rater-appels/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guides/ia-pour-artisan"
+  to = "/assistant-ia-artisan/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guide-devis"
+  to = "/guides/relancer-un-devis/"
+  status = 301
+  force = true
