@@ -75,6 +75,8 @@
   .dv-signe{grid-template-columns:1fr 1fr}
   .dv-mentions{font-size:11px}
   .dv-vide{display:none!important}
+  #devis :focus{outline:none!important;box-shadow:none!important}
+  #devis ::-webkit-calendar-picker-indicator{display:none}
 }
 </style>
 <h2>Votre devis</h2>
@@ -119,7 +121,7 @@
 <div class="dv-lignes" id="dv-lignes"></div>
 <div class="actions dv-ecran" style="margin-top:12px"><button class="btn second" type="button" id="dv-ajout">Ajouter une ligne</button></div>
 
-<div class="dv-grille deux" style="margin-top:14px">
+<div class="dv-grille deux" id="dv-depl" style="margin-top:14px">
 <label class="dv-champ"><span>Frais de déplacement HT (€)</span><input data-c="depl" data-num inputmode="decimal" placeholder="0"></label>
 <label class="dv-champ"><span>TVA du déplacement</span><select data-c="depl_tva"><option value="20">20 %</option><option value="10">10 %</option><option value="5.5">5,5 %</option></select></label>
 </div>
@@ -177,6 +179,7 @@
       bases[t]=(bases[t]||0)+m; ht+=m;
     });
     var dp=num(f.querySelector('[data-c=depl]').value); if(isNaN(dp)||dp<0) dp=0; dp=cents(dp);
+    document.getElementById('dv-depl').classList.toggle('dv-vide',!dp);
     if(dp){ var dt=f.querySelector('[data-c=depl_tva]').value; bases[dt]=(bases[dt]||0)+dp; ht+=dp; }
     ht=cents(ht);
     var h='<div><span>Total HT</span><b>'+euro.format(ht)+'</b></div>';
