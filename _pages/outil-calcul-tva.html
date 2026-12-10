@@ -114,13 +114,14 @@
     var notes=[];
     if(rep.fourn==='client') notes.push('Le matériel acheté par le client reste à 20 % sur sa facture d’achat. Sur votre devis, seule la pose est au taux réduit.');
     if(rep.fourn==='moi' && t<20) notes.push('L’électroménager et les meubles qui ne s’intègrent pas au bâti restent à 20 % : mettez-les sur une ligne à part.');
+    if(rep.type==='energie') notes.push('Pour certains équipements (énergies renouvelables), le taux de 5,5 % exige aussi une qualification professionnelle de l\u2019installateur.');
     if(rep.type==='energie') notes.push('Si une partie des travaux n’est pas de la rénovation énergétique, elle passe à 10 % : une ligne par taux sur le devis.');
     var h;
     if(t===20){
-      h='<h3 style="font-size:18px;margin:4px 0 6px">Attestation à faire signer ?</h3><p class="tv-pourquoi"><b>Non.</b> Au taux normal, aucune mention ni attestation du client n’est demandée.</p>';
+      h='<h3 style="font-size:18px;margin:4px 0 6px">Mention à faire figurer sur le devis ou la facture</h3><p class="tv-pourquoi"><b>Aucune.</b> Au taux normal, le client n’a rien à certifier.</p>';
     } else {
       var petit=rep.type==='amelio' && ttc>0 && ttc<1000;
-      h='<h3 style="font-size:18px;margin:4px 0 6px">Attestation à faire signer ?</h3><p class="tv-pourquoi"><b>Plus d’attestation depuis le 1er mars 2025.</b> Le client certifie les conditions par une mention sur le devis ou la facture, qu’il signe.</p>'+
+      h='<h3 style="font-size:18px;margin:4px 0 6px">Mention à faire figurer sur le devis ou la facture</h3><p class="tv-pourquoi"><b>Oui, une mention du client.</b> Depuis le 1er mars 2025, elle remplace l’attestation : le client y certifie que les conditions du taux réduit sont remplies.</p>'+
         (petit?'<p class="tv-pourquoi">Moins de 1 000 € TTC de réparation ou d’entretien : la mention peut être omise. Le devis doit alors indiquer le nom et l’adresse du client et du logement, la nature des travaux et que le logement a plus de deux ans.</p>':'')+
         '<p class="tv-etape">Exemple de mention à recopier sur le devis</p><div class="tv-mention" id="tv-mention">Le client certifie que les travaux portent sur un local à usage d’habitation achevé depuis plus de deux ans, qui restera à usage d’habitation ; que les travaux réalisés sur deux ans n’entraînent ni surélévation, ni remise à l’état neuf, ni hausse de plus de 10 % de la surface de plancher'+(t===5.5?' ; et qu’il s’agit de travaux de rénovation énergétique au sens de l’article 278-0 bis A du CGI':'')+'.</div>'+
         '<div class="tv-bas"><button class="btn second" type="button" data-copier>Copier la mention</button></div>';
@@ -192,6 +193,7 @@
 <h2>Sources</h2>
 <ol class="sources">
 <li><a href="https://www.impots.gouv.fr/professionnel/questions/quel-taux-de-tva-appliquer-pour-les-travaux-realises-dans-les-logements" rel="noopener">Quel taux de TVA appliquer pour les travaux réalisés dans les logements ?, impots.gouv.fr</a> (modifiée le 14 octobre 2026, consultée le 10 décembre 2026)</li>
+<li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23568" rel="noopener">Taux de TVA pour les travaux de rénovation d'un logement (fiche F23568), entreprendre.service-public.gouv.fr</a> (vérifiée le 21 février 2026)</li>
 <li><a href="https://bofip.impots.gouv.fr/bofip/1742-PGP.html/identifiant=BOI-TVA-LIQ-30-20-90-40-20251022" rel="noopener">BOI-TVA-LIQ-30-20-90-40 : obligations du client et du prestataire, mention valant certification, tolérance sous 1 000 € TTC, BOFiP</a></li>
 <li><a href="https://entreprendre.service-public.gouv.fr/actualites/A18088" rel="noopener">Taux réduits de TVA sur les travaux de rénovation d'un logement : une simple mention suffit (3 mars 2025), entreprendre.service-public.gouv.fr</a></li>
 <li><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F21746" rel="noopener">Franchise en base de TVA, entreprendre.service-public.gouv.fr</a> (vérifiée le 1er janvier 2026)</li>
