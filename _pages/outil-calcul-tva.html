@@ -6,7 +6,7 @@
 "fil":[["Outils gratuits","/#outils"],["Calcul de la TVA des travaux","/outils/calcul-tva-travaux/"]],
 "maj":"2026-12-10","bouton_haut":false,
 "faq":[["Faut-il encore faire signer l'attestation de TVA (Cerfa 1301-SD) ?","Non. Depuis le 1er mars 2025, l'attestation est remplacée par une mention sur le devis ou la facture, par laquelle le client certifie que les conditions du taux réduit sont remplies."],
-["Le changement d'une chaudière gaz est-il à 10 % ?","Non. Depuis le 1er mars 2025, la fourniture et la pose d'une chaudière qui peut utiliser du gaz ou du fioul sont à 20 %. Son entretien reste à 10 %, selon impots.gouv.fr."],
+["Le changement d'une chaudière gaz est-il à 10 % ?","Non. Depuis le 1er mars 2025, la fourniture et la pose d'une chaudière qui peut utiliser du gaz ou du fioul sont à 20 %. L'entretien reste à 10 %, ou à 5,5 % pour une chaudière à très haute performance énergétique, selon impots.gouv.fr."],
 ["Le client a acheté le matériel lui-même : quel taux ?","Sa facture d'achat reste à 20 %. Sur votre devis, seule votre pose bénéficie du taux réduit, si les autres conditions sont remplies."],
 ["Et pour un local professionnel, un bureau ou un commerce ?","Les taux réduits sont réservés aux locaux d'habitation. Pour un local professionnel, c'est 20 %."],
 ["Qui paie si le client a donné une fausse information ?","Selon le BOFiP, si les mentions sont inexactes du fait du client, celui-ci est tenu solidairement de payer le complément de TVA. Gardez donc le devis signé."],
@@ -48,7 +48,7 @@
   var Q={
     hab:{t:'Les travaux ont lieu dans un logement ?',c:[['oui','Oui, un logement','Résidence principale ou secondaire, propriétaire ou locataire'],['non','Non','Bureau, commerce, local professionnel']]},
     age:{t:'Le logement est achevé depuis…',c:[['plus','Plus de 2 ans',''],['moins','Moins de 2 ans','Logement neuf ou très récent']]},
-    type:{t:'Quels travaux ?',c:[['energie','Rénovation énergétique','Isolation, pompe à chaleur, chauffe-eau solaire, régulation, VMC double flux…'],['amelio','Amélioration ou entretien','Plomberie, électricité, peinture, réparation, entretien de chaudière…'],['constr','Construction ou agrandissement','Extension, surélévation, plus de 10 % de surface en plus, remise à neuf du gros œuvre']]},
+    type:{t:'Quels travaux ?',c:[['energie','Rénovation énergétique','Isolation, pompe à chaleur, chauffe-eau solaire, régulation, ventilation mécanique (selon les critères de performance du BOFiP)…'],['amelio','Amélioration ou entretien','Plomberie, électricité, peinture, réparation, entretien de chaudière…'],['constr','Construction ou agrandissement','Extension, surélévation, plus de 10 % de surface en plus, remise à neuf du gros œuvre']]},
     chaud:{t:'S’agit-il de fournir ou poser une chaudière gaz ou fioul ?',c:[['non','Non',''],['oui','Oui','Installation ou remplacement (l’entretien, lui, reste à 10 %)']]},
     fourn:{t:'Qui fournit les équipements ?',c:[['moi','Je fournis et je pose',''],['client','Le client les a achetés, je pose',''],['aucun','Pas d’équipement','Main-d’œuvre et petites fournitures']]}
   };
@@ -159,11 +159,11 @@
 <tbody>
 <tr><td>Local professionnel, bureau, commerce</td><td>20 %</td></tr>
 <tr><td>Logement achevé depuis moins de 2 ans</td><td>20 %</td></tr>
-<tr><td>Surélévation, extension, plus de 10 % de surface, remise à neuf de plus de la moitié du gros œuvre</td><td>20 %</td></tr>
+<tr><td>Surélévation, extension, plus de 10 % de surface, remise à neuf de plus de la moitié du gros œuvre, ou de plus des deux tiers de chacun des éléments de second œuvre</td><td>20 %</td></tr>
 <tr><td>Fourniture et pose d'une chaudière gaz ou fioul (depuis le 1er mars 2025)</td><td>20 %</td></tr>
 <tr><td>Amélioration, aménagement, entretien d'un logement de plus de 2 ans</td><td>10 %</td></tr>
 <tr><td>Entretien d'une chaudière gaz ou fioul</td><td>10 %</td></tr>
-<tr><td>Rénovation énergétique : isolation, chauffage ou eau chaude par énergie renouvelable, VMC double flux, régulation du chauffage</td><td>5,5 %</td></tr>
+<tr><td>Rénovation énergétique : isolation, chauffage ou eau chaude par énergie renouvelable, ventilation mécanique (selon les critères de performance du BOFiP), régulation du chauffage</td><td>5,5 %</td></tr>
 <tr><td>Matériel acheté par le client lui-même</td><td>20 % sur son achat ; votre pose au taux réduit</td></tr>
 </tbody></table></div>
 <p>Source : impots.gouv.fr, page mise à jour le 14 octobre 2026. Le détail des équipements de rénovation énergétique et leurs critères de performance sont dans le BOFiP.</p>
