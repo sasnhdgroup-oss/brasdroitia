@@ -280,3 +280,6 @@ main,section,.wrap{min-width:0}
 }
 @media(prefers-reduced-motion:reduce){.jn-js .jn-ecrans .jn-ecran,.jn-js .jn-heures a{transition:none;transform:none}}
 @media(max-width:699px){.jn-plus{display:none}}
+/* Relecture UX accueil journée (11/12) : gestes d'exemple qui ne ressemblent pas à des boutons */
+.jn-geste,.apercu .geste{background:transparent;color:var(--doux);border:1.5px dashed var(--ligne);min-height:auto;font-weight:500;font-size:14px}
+@media(max-width:999px){.accroche .apercu{display:none}.accroche [aria-label="Aperçu de l'appli (exemple)"]{display:none}}
