@@ -17,7 +17,9 @@ const ETAPES = ["arrivee", "vu10s", "touche", "q2", "q3", "q4", "q5", "q6", "q7"
   // page « dernière étape » vue, inscription confirmée (retour du lien de l'e-mail Brevo).
   "attente_debut", "attente_envoi", "attente_erreur", "attente_merci", "attente_confirme",
   // Guide SMS de relance (11/12/2026) : bouton « Copier » d'un modèle.
-  "sms_copie"];
+  "sms_copie",
+  // Guide et outil TVA des travaux (11/12/2026) : bouton « Copier la mention ».
+  "tva_mention_copie", "outil_tva_mention_copie"];
 const SOURCES = ["meta", "autre"];
 
 // Empreintes de plus de 30 jours supprimées (engagement de la page Confidentialité) ; totaux gardés 25 mois.
