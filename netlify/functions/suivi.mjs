@@ -15,7 +15,9 @@ const ETAPES = ["arrivee", "vu10s", "touche", "q2", "q3", "q4", "q5", "q6", "q7"
   "generateur_arrivee", "generateur_choix", "generateur_copie", "generateur_envoi", "generateur_guide", "generateur_pilote",
   // Liste d'attente de l'ouverture (accueil provisoire, 10/12/2026) : saisie commencée, envoi accepté, erreur,
   // page « dernière étape » vue, inscription confirmée (retour du lien de l'e-mail Brevo).
-  "attente_debut", "attente_envoi", "attente_erreur", "attente_merci", "attente_confirme"];
+  "attente_debut", "attente_envoi", "attente_erreur", "attente_merci", "attente_confirme",
+  // Guide SMS de relance (11/12/2026) : bouton « Copier » d'un modèle.
+  "sms_copie"];
 const SOURCES = ["meta", "autre"];
 
 // Empreintes de plus de 30 jours supprimées (engagement de la page Confidentialité) ; totaux gardés 25 mois.
