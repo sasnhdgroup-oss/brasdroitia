@@ -29,3 +29,19 @@
   if (mq.addEventListener) mq.addEventListener('change', maj); else if (mq.addListener) mq.addListener(maj);
   maj();
 })();
+/* Mesure anonyme de la lecture de la journée (11/12/2026) : chaque moment vu est compté une fois, sans cookie. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var S = function (e) { if (window.bdiaSuivi) window.bdiaSuivi(e); };
+  var cibles = [].slice.call(document.querySelectorAll('.jn-etape'));
+  var fin = document.querySelector('.jn-fin'); if (fin) cibles.push(fin);
+  var io = new IntersectionObserver(function (vus) {
+    vus.forEach(function (v) {
+      if (!v.isIntersecting) return;
+      var i = cibles.indexOf(v.target);
+      S(v.target === fin ? 'journee_fin' : 'journee_' + (i + 1));
+      io.unobserve(v.target);
+    });
+  }, { threshold: 0.5 });
+  cibles.forEach(function (c) { io.observe(c); });
+})();

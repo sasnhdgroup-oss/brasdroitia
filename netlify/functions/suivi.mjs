@@ -11,7 +11,7 @@ import { json } from "../lib/brevo.mjs";
 
 const ETAPES = ["arrivee", "vu10s", "touche", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "attente", "plan", "erreur", "email", "echantillon", "paiement",
   // Service artisans (25/11/2026) : accueil, page Pilote, générateur de relance de devis.
-  "accueil", "accueil_vu10s", "accueil_cta", "pilote_vue", "pilote_debut", "pilote_envoi", "pilote_erreur",
+  "accueil", "accueil_vu10s", "accueil_cta", "journee_1", "journee_2", "journee_3", "journee_4", "journee_5", "journee_fin", "pilote_vue", "pilote_debut", "pilote_envoi", "pilote_erreur",
   "generateur_arrivee", "generateur_choix", "generateur_copie", "generateur_envoi", "generateur_guide", "generateur_pilote",
   // Liste d'attente de l'ouverture (accueil provisoire, 10/12/2026) : saisie commencée, envoi accepté, erreur,
   // page « dernière étape » vue, inscription confirmée (retour du lien de l'e-mail Brevo).
