@@ -43,7 +43,7 @@
 #tv-outil h3{font-size:22px;margin:0 0 14px}
 .tv-choix{display:grid;gap:10px}
 .tv-choix .btn{width:100%;min-height:56px;justify-content:flex-start;text-align:left;background:var(--carte);color:var(--texte);border:2px solid var(--ligne);font-weight:600}
-.tv-choix .btn:hover,.tv-choix .btn:focus-visible{border-color:var(--bleu);background:var(--bleu-pale)}
+.tv-choix .btn:focus-visible{border-color:var(--bleu);background:var(--bleu-pale)}@media(hover:hover){.tv-choix .btn:hover{border-color:var(--bleu);background:var(--bleu-pale)}}
 .tv-choix .btn small{display:block;font-weight:400;font-size:15px;color:var(--doux)}
 .tv-choix .btn span{display:block}
 .tv-bas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -81,8 +81,8 @@
     hab:{t:'Les travaux ont lieu dans un logement ?',c:[['oui','Oui, un logement','Résidence principale ou secondaire, propriétaire ou locataire'],['non','Non','Bureau, commerce, local professionnel']]},
     age:{t:'Le logement est achevé depuis…',c:[['plus','Plus de 2 ans',''],['moins','Moins de 2 ans','Logement neuf ou très récent']]},
     type:{t:'Quels travaux ?',c:[['energie','Rénovation énergétique','Isolation, pompe à chaleur air/eau, chauffe-eau solaire, régulation, VMC double flux ou hygroréglable…'],['amelio','Amélioration ou entretien','Plomberie, électricité, peinture, réparation, VMC simple flux, entretien de chaudière…'],['constr','Construction ou agrandissement','Extension, surélévation, plus de 10\u00a0% de surface en plus, remise à neuf du gros œuvre']]},
-    clim:{t:'Le chantier comprend-il une climatisation ou une pompe à chaleur air/air ?',c:[['conforme','Oui, conforme aux critères de l’arrêté du 13/07/2026 (PAC air/air)','Fiche technique du fabricant à garder avec le devis'],['autre','Oui, autre','Climatisation, ou PAC air/air hors critères'],['non','Non','']]},
-    chaud:{t:'Le chantier comprend-il la fourniture ou la pose d’une chaudière pouvant utiliser du gaz ou du fioul, même en appoint ?',c:[['oui','Oui','Chaudière gaz ou fioul, pompe à chaleur hybride avec appoint gaz ou fioul'],['non','Non','Ou seulement l’entretien d’une chaudière existante (reste à 10\u00a0%)']]},
+    clim:{t:'Vous posez une clim ou une PAC air/air ?',c:[['conforme','Oui, PAC air/air « éligible 5,5\u00a0% »','Le fabricant l’indique sur la fiche technique. À garder avec le devis.'],['autre','Oui, autre','Climatisation, ou PAC air/air hors critères'],['non','Non','']]},
+    chaud:{t:'Vous posez une chaudière gaz ou fioul ?',c:[['oui','Oui','Même en appoint, ou PAC hybride gaz ou fioul'],['non','Non','Ou seulement l’entretien d’une chaudière existante (reste à 10\u00a0%)']]},
     repar:{t:'S’agit-il uniquement de réparation ou d’entretien ?',c:[['oui','Oui, seulement réparation ou entretien','Dépannage, remise en état, entretien'],['non','Non','Installation, remplacement, rénovation']]}
   };
   function suivante(){
@@ -173,8 +173,8 @@
     var t=L[L.length-1][1], titre='<h3 class="tv-h-mention">Mention à faire figurer sur le devis ou la facture</h3>', notes=[], h;
     if(t<20) notes.push('Le client a acheté le matériel lui-même'+NB+'? Son achat reste à 20'+NB+'%'+NB+'; sur votre devis, seule votre pose est au taux réduit.');
     if(t<20) notes.push('L’électroménager et les meubles qui ne s’intègrent pas au bâti restent à 20'+NB+'%'+NB+': mettez-les sur une ligne à part.');
-    if(rep.type==='energie') notes.push('Si une partie des travaux n’est pas de la rénovation énergétique, elle passe à 10'+NB+'%'+NB+': une ligne par taux sur le devis.');
-    if(rep.type==='amelio' && rep.clim==='non') notes.push('Une VMC simple flux autoréglable est à 10'+NB+'%'+NB+'; une VMC double flux ou hygroréglable peut être à 5,5'+NB+'% (rénovation énergétique).');
+    if(rep.type==='energie' && t<20) notes.push('Si une partie des travaux n’est pas de la rénovation énergétique, elle passe à 10'+NB+'%'+NB+': une ligne par taux sur le devis.');
+    if(rep.type==='amelio' && rep.clim==='non' && rep.repar!=='oui') notes.push('Une VMC simple flux autoréglable est à 10'+NB+'%'+NB+'; une VMC double flux ou hygroréglable peut être à 5,5'+NB+'% (rénovation énergétique).');
     if(t===20){
       h=titre+'<p class="tv-pourquoi"><b>Aucune.</b> Au taux normal, le client n’a rien à certifier.</p>';
     } else if(rep.repar==='oui' && ttc>0 && ttc<1000){
