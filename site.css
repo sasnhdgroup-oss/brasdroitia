@@ -216,3 +216,67 @@ main,section,.wrap{min-width:0}
 .entete .btn{min-height:48px}
 @media(max-width:760px){.entete{position:static}h1{font-size:28px;line-height:1.15}.accroche h1{font-size:31px}}
 .sources ol{padding-left:2.4em}
+
+/* Accueil « La journée de Karim » (11/12/2026), préfixe jn- : un téléphone dessiné dont l'écran suit l'heure.
+   Sans JavaScript (ou sur téléphone), chaque étape montre son propre écran ; avec JavaScript sur ordinateur (.jn-js),
+   la colonne des heures et le téléphone collant prennent le relais. Écrans = maquettes : rien n'y est cliquable. */
+.jn-heures,.jn-scene{display:none}
+.jn-etapes{display:grid;gap:34px;margin-top:22px}
+.jn-etape{scroll-margin-top:80px}
+.jn-heure{font-size:15px;font-weight:600;color:var(--bleu);margin:0 0 4px}
+.jn-texte h3{font-size:24px;margin-bottom:8px}
+.jn-texte p{color:var(--doux);max-width:560px;margin:0}
+.jn-lien{display:flex;align-items:center;min-height:48px;font-weight:600;text-decoration:none;width:fit-content;max-width:100%}
+.jn-tel{background:#1D1D1F;border-radius:40px;padding:10px;width:100%;max-width:280px;margin:14px auto 0;box-shadow:0 24px 60px rgba(0,0,0,.16);cursor:default;user-select:none;-webkit-user-select:none}
+.jn-ecran{background:var(--fond);border-radius:31px;padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.35;color:var(--texte)}
+.jn-ecran>*{flex-shrink:0;margin:0}
+.jn-barre{display:flex;align-items:center;justify-content:space-between;font-weight:600;padding:2px 8px 4px;position:relative;min-height:22px}
+.jn-barre::after{content:"";position:absolute;left:50%;top:2px;transform:translateX(-50%);width:76px;height:20px;border-radius:999px;background:#1D1D1F}
+.jn-app{font-weight:600;color:var(--doux);text-align:center}
+.jn-titre{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.jn-doux{color:var(--doux)}
+.jn-carte{background:var(--carte);border-radius:14px;padding:10px 12px}
+.jn-carte b{display:block;font-weight:600}
+.jn-carte span{display:block;color:var(--doux)}
+.jn-pastille,.jn-carte .jn-pastille{display:inline-block;font-size:14px;font-weight:600;border-radius:8px;padding:1px 8px;margin-bottom:4px;background:var(--bleu-pale);color:var(--bleu-fonce)}
+.jn-carte .jn-pastille.urgent{background:#FDECEA;color:var(--erreur)}
+.jn-bandeau{background:var(--bleu-pale);color:var(--bleu-fonce);border-radius:12px;padding:6px 10px;font-weight:600;text-align:center}
+.jn-bulle{background:var(--carte);border-radius:16px 16px 16px 5px;padding:8px 11px;max-width:88%}
+.jn-bulle.client{background:var(--bleu);color:#fff;border-radius:16px 16px 5px 16px;margin-left:auto}
+.jn-fiche span{display:flex;flex-direction:column;margin-top:4px;color:var(--texte)}
+.jn-fiche i{font-style:normal;font-weight:600;color:var(--doux)}
+.jn-devis span{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:var(--texte)}
+.jn-devis i{font-style:normal}
+.jn-devis b{display:inline;white-space:nowrap}
+.jn-devis .jn-total{border-top:1px solid var(--ligne);margin-top:4px;padding-top:6px;font-weight:700}
+.jn-champ{border:1.5px dashed #E3A008;background:#FFF8E6;border-radius:12px;padding:7px 11px;font-weight:600;color:#8A5A00}
+.jn-ok{background:#E9F7EE;color:#1E6B3A;border-radius:12px;padding:8px 11px;font-weight:600}
+.jn-ok::before{content:"✓ "}
+.jn-geste{background:var(--bleu);color:#fff;text-align:center;border-radius:12px;padding:10px;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:600;pointer-events:none}
+.jn-mention{color:var(--doux);font-size:14px;text-align:center;margin-top:auto!important;padding-top:2px}
+.jn-fin{margin-top:30px}
+.apercu .geste{cursor:default;pointer-events:none}
+@media(min-width:700px){
+.jn-etape{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center}
+.jn-etape .jn-tel{margin:0;max-width:300px}
+}
+/* Ordinateur avec JavaScript : heures à gauche, texte au centre, téléphone collant à droite */
+@media(min-width:1000px){
+.jn .jn-wrap{max-width:1180px}
+.jn-js .jn-grille{display:grid;grid-template-columns:130px minmax(0,1fr) 330px;gap:0 48px;align-items:start}
+.jn-js .jn-heures{display:block;position:sticky;top:110px}
+.jn-js .jn-heures ol{list-style:none;border-left:2px solid var(--ligne);padding-left:0}
+.jn-js .jn-heures a{display:flex;align-items:center;min-height:48px;padding-left:18px;margin-left:-2px;border-left:2px solid transparent;color:var(--doux);text-decoration:none;font-weight:600;font-size:16px;transition:color .25s,border-color .25s}
+.jn-js .jn-heures a:hover{color:var(--texte)}
+.jn-js .jn-heures a[aria-current=step]{color:var(--bleu);border-left-color:var(--bleu)}
+.jn-js .jn-etapes{margin-top:0;gap:0}
+.jn-js .jn-etape{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:72vh;padding:24px 0}
+.jn-js .jn-etape .jn-tel{display:none}
+.jn-js .jn-scene{display:block;position:sticky;top:max(76px,calc(50vh - 300px));align-self:start}
+.jn-js .jn-scene .jn-tel{max-width:330px;margin:0;height:min(600px,calc(100vh - 96px))}
+.jn-js .jn-ecrans{position:relative;height:100%;border-radius:31px;overflow:hidden;background:var(--fond)}
+.jn-js .jn-ecrans .jn-ecran{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.jn-js .jn-ecrans .jn-ecran.jn-on{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.jn-js .jn-ecrans .jn-ecran,.jn-js .jn-heures a{transition:none;transform:none}}
+@media(max-width:699px){.jn-plus{display:none}}
