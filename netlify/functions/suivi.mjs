@@ -23,7 +23,9 @@ const ETAPES = ["arrivee", "vu10s", "touche", "q2", "q3", "q4", "q5", "q6", "q7"
   // Guide et outil TVA des travaux (11/12/2026) : bouton « Copier la mention ».
   "tva_mention_copie", "outil_tva_mention_copie",
   // Guide de l'acompte (12/12/2026) : bouton « Copier » d'une clause ou d'un message.
-  "acompte_copie"];
+  "acompte_copie",
+  // Guide du devis signé (12/12/2026) : bouton « Copier le modèle ».
+  "devis_signe_copie"];
 const SOURCES = ["meta", "autre"];
 // Étapes aussi comptées par lien suivi (utm_source, utm_campaign, utm_content), clés u/jour/source/campagne/contenu/étape.
 const ETAPES_UTM = ["utm_arrivee", "accueil", "attente_debut", "attente_envoi", "attente_erreur"];
