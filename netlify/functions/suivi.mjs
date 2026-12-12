@@ -25,7 +25,9 @@ const ETAPES = ["arrivee", "vu10s", "touche", "q2", "q3", "q4", "q5", "q6", "q7"
   // Guide de l'acompte (12/12/2026) : bouton « Copier » d'une clause ou d'un message.
   "acompte_copie",
   // Guide du devis signé (12/12/2026) : bouton « Copier le modèle ».
-  "devis_signe_copie"];
+  "devis_signe_copie",
+  // Guide du message de répondeur (12/12/2026) : bouton « Copier le message ».
+  "repondeur_copie"];
 const SOURCES = ["meta", "autre"];
 // Étapes aussi comptées par lien suivi (utm_source, utm_campaign, utm_content), clés u/jour/source/campagne/contenu/étape.
 const ETAPES_UTM = ["utm_arrivee", "accueil", "attente_debut", "attente_envoi", "attente_erreur"];
