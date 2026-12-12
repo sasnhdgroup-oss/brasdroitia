@@ -16,6 +16,8 @@ const ETAPES = ["arrivee", "vu10s", "touche", "q2", "q3", "q4", "q5", "q6", "q7"
   // Liste d'attente de l'ouverture (accueil provisoire, 10/12/2026) : saisie commencée, envoi accepté, erreur,
   // page « dernière étape » vue, inscription confirmée (retour du lien de l'e-mail Brevo).
   "attente_debut", "attente_envoi", "attente_erreur", "attente_merci", "attente_confirme",
+  // Liens suivis (12/12/2026) : arrivée par un lien avec utm_*.
+  "utm_arrivee",
   // Guide SMS de relance (11/12/2026) : bouton « Copier » d'un modèle.
   "sms_copie",
   // Guide et outil TVA des travaux (11/12/2026) : bouton « Copier la mention ».
@@ -23,6 +25,9 @@ const ETAPES = ["arrivee", "vu10s", "touche", "q2", "q3", "q4", "q5", "q6", "q7"
   // Guide de l'acompte (12/12/2026) : bouton « Copier » d'une clause ou d'un message.
   "acompte_copie"];
 const SOURCES = ["meta", "autre"];
+// Étapes aussi comptées par lien suivi (utm_source, utm_campaign, utm_content), clés u/jour/source/campagne/contenu/étape.
+const ETAPES_UTM = ["utm_arrivee", "accueil", "attente_debut", "attente_envoi", "attente_erreur"];
+const propre = (v, d) => String(v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || d;
 
 // Empreintes de plus de 30 jours supprimées (engagement de la page Confidentialité) ; totaux gardés 25 mois.
 async function purger(store) {
@@ -30,8 +35,10 @@ async function purger(store) {
   const limiteTotaux = new Date(Date.now() - 760 * 86400000).toISOString().slice(0, 10);
   const { blobs } = await store.list({ prefix: "d/" });
   for (const { key } of blobs) if (key.split("/")[1] < limite) await store.delete(key);
-  const t = await store.list({ prefix: "c/" });
-  for (const { key } of t.blobs) if (key.split("/")[1] < limiteTotaux) await store.delete(key);
+  for (const prefixe of ["c/", "u/"]) {
+    const t = await store.list({ prefix: prefixe });
+    for (const { key } of t.blobs) if (key.split("/")[1] < limiteTotaux) await store.delete(key);
+  }
 }
 
 export default async (req, context) => {
@@ -62,7 +69,15 @@ export default async (req, context) => {
       const v = Number((await plafond.get(`total-${j}`)) || 0);
       if (v) plansLances[j] = v;
     }
-    return json({ ok: true, etapes: ETAPES, jours, plansLances });
+    const liens = {};
+    for (const { key } of (await store.list({ prefix: "u/" })).blobs) {
+      const [, jour, s, c, o, etape] = key.split("/");
+      if (!jour || jour < depuis) continue;
+      const v = Number((await store.get(key)) || 0);
+      ((liens[`${s}/${c}/${o}`] ??= {})[etape] ??= 0);
+      liens[`${s}/${c}/${o}`][etape] += v;
+    }
+    return json({ ok: true, etapes: ETAPES, jours, plansLances, liens });
   }
 
   if (req.method !== "POST") return json({ ok: false }, 405);
@@ -78,6 +93,10 @@ export default async (req, context) => {
   const cle = `c/${jour}/${src}/${etape}`;
   const v = Number((await store.get(cle)) || 0);
   await Promise.all([store.set(dejaCle, "1"), store.set(cle, String(v + 1))]);
+  if (e.utm && typeof e.utm === "object" && ETAPES_UTM.includes(etape)) {
+    const u = `u/${jour}/${propre(e.utm.s, "inconnu")}/${propre(e.utm.c, "aucune")}/${propre(e.utm.o, "aucun")}/${etape}`;
+    await store.set(u, String(Number((await store.get(u)) || 0) + 1));
+  }
   if (etape === "arrivee" && Math.random() < 0.02) await purger(store).catch(() => {});
   return json({ ok: true });
 };

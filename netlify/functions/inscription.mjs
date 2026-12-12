@@ -49,7 +49,7 @@ export default async (req, context) => {
     else if (/^\+\d{10,14}$/.test(m)) mobile = m;
     else return json({ ok: false, message: "Numéro de mobile invalide (ex. 06 12 34 56 78)." }, 400);
   }
-  const source = String(e.source || "site").replace(/[^a-z0-9/_-]/gi, "").slice(0, 60);
+  const source = String(e.source || "site").replace(/[^a-z0-9/_~-]/gi, "").slice(0, 200); // « ~ » sépare page, utm_source, utm_campaign, utm_content (12/12/2026)
   const r = await fetch("https://api.brevo.com/v3/contacts/doubleOptinConfirmation", {
     method: "POST",
     headers: { "api-key": process.env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
