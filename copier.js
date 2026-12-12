@@ -3,6 +3,7 @@
 //   data-suivi="..."   événement de mesure envoyé à la copie (par défaut 'sms_copie') ;
 //   data-libelle="..." texte du bouton (par défaut « Copier »).
 // Les pages qui ajoutent des modèles après chargement appellent window.bdiaCopier(conteneur).
+// Texte copié : tous les paragraphes du bloc modèle, un par ligne ; un <br> donne aussi un saut de ligne.
 // Les boutons n'existent qu'avec JavaScript.
 (function () {
   var annonce = null;
@@ -25,6 +26,14 @@
     return ok;
   }
 
+  function texte(bloc) {
+    return Array.prototype.map.call(bloc.querySelectorAll('p'), function (p) {
+      var c = p.cloneNode(true);
+      Array.prototype.forEach.call(c.querySelectorAll('br'), function (br) { br.parentNode.replaceChild(document.createTextNode('\n'), br); });
+      return c.textContent.split('\n').map(function (l) { return l.trim(); }).join('\n').trim();
+    }).join('\n');
+  }
+
   function reglage(bloc, nom) {
     var porteur = bloc.closest('[data-' + nom + ']');
     return porteur ? porteur.getAttribute('data-' + nom) : '';
@@ -33,8 +42,7 @@
   function equiper(racine) {
     var modeles = (racine || document).querySelectorAll('.sms-modele:not([data-copie-pret])');
     Array.prototype.forEach.call(modeles, function (bloc, i) {
-      var p = bloc.querySelector('p');
-      if (!p) return;
+      if (!bloc.querySelector('p')) return;
       bloc.setAttribute('data-copie-pret', '1');
       var suivi = reglage(bloc, 'suivi') || 'sms_copie';
       var libelle = reglage(bloc, 'libelle') || 'Copier';
@@ -53,11 +61,10 @@
         minuteur = setTimeout(function () { b.textContent = libelle; }, 2000);
       }
       b.addEventListener('click', function () {
-        var texte = p.textContent.trim();
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(texte).then(function () { fait(true); }, function () { fait(repli(p)); });
+          navigator.clipboard.writeText(texte(bloc)).then(function () { fait(true); }, function () { fait(repli(bloc)); });
         } else {
-          fait(repli(p));
+          fait(repli(bloc));
         }
       });
       bloc.parentNode.insertBefore(b, bloc.nextSibling);

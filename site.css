@@ -288,5 +288,8 @@ main,section,.wrap{min-width:0}
 .sms-sommaire ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 18px}
 .sms-sommaire a{display:flex;align-items:center;min-height:44px;padding:4px 0;border-bottom:1px solid var(--ligne)}
 h3[id^="sms-modele-"]{scroll-margin-top:84px}
-.sms-modele+.sms-copier{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:140px;margin:-6px 0 18px;padding:10px 20px;background:var(--carte);color:var(--bleu);border:1px solid var(--ligne);border-radius:var(--rb);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
-.sms-copier:hover{background:var(--bleu-pale)}
+.sms-modele+.sms-copier{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:140px;margin:-6px 0 18px;padding:10px 20px;background:var(--bleu);color:#fff;border:0;border-radius:var(--rb);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.sms-copier:hover{background:var(--bleu-fonce)}
+/* Guide devis signé : la situation en tête de chaque carte */
+.sgn-cas tbody td:first-child{font-weight:700}
+@media(max-width:760px){.sgn-cas tbody td:first-child{font-size:17px;line-height:1.35;padding-bottom:6px}.sgn-cas tbody td:first-child::before{display:none!important}}
