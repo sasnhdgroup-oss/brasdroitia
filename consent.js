@@ -123,19 +123,20 @@ var BDIA_TRACEURS = {
     var css = document.createElement('style');
     css.textContent =
       // Style « à l'image d'Apple » (décision H9 du 10/12/2026) : carte blanche, un seul bleu, police système ; Refuser aussi visible qu'Accepter.
-      '#bdia-cmp{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:560px;margin:0 auto;background:#FFFFFF;color:#1D1D1F;border:1px solid #D2D2D7;border-radius:18px;padding:18px 18px 16px;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.18)}' +
-      '#bdia-cmp p{margin:0 0 12px}#bdia-cmp a{color:#0071E3;display:inline-block;padding:6px 0}' +
-      '#bdia-cmp .r{display:flex;gap:10px;flex-wrap:wrap}' +
-      '#bdia-cmp button{flex:1 1 140px;min-height:48px;font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;border-radius:12px;padding:11px 14px;cursor:pointer;border:2px solid #0071E3;background:#0071E3;color:#fff}' +
+      // Bandeau compact (12/12/2026) : une ligne de texte et deux boutons de même taille côte à côte ; sur téléphone, collé en bas, environ 110 px de haut.
+      '#bdia-cmp{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:760px;margin:0 auto;background:#FFFFFF;color:#1D1D1F;border:1px solid #D2D2D7;border-radius:16px;padding:12px 14px;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.16);display:flex;align-items:center;gap:14px}' +
+      '#bdia-cmp p{margin:0;flex:1 1 auto}#bdia-cmp a{color:#0071E3;white-space:nowrap}' +
+      '#bdia-cmp .r{display:flex;gap:8px;flex:0 0 auto}' +
+      '#bdia-cmp button{min-height:48px;min-width:108px;font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;border-radius:12px;padding:8px 14px;cursor:pointer;border:2px solid #0071E3;background:#0071E3;color:#fff}' +
       '#bdia-cmp button.n{background:#fff;color:#0071E3}' +
-      '@media (max-width:640px){#bdia-cmp{left:10px;right:10px;bottom:10px;padding:12px 14px;font-size:13px;line-height:1.4;border-radius:16px}#bdia-cmp p{margin:0 0 8px}#bdia-cmp p b,#bdia-cmp p br{display:none}#bdia-cmp button{font-size:15px;flex-basis:120px}}';
+      '@media (max-width:640px){#bdia-cmp{left:0;right:0;bottom:0;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:block;font-size:13px}#bdia-cmp p{margin:0 0 8px}#bdia-cmp .r{display:flex}#bdia-cmp button{flex:1 1 0;min-width:0}}';
     document.head.appendChild(css);
     var d = document.createElement('div');
     d.id = 'bdia-cmp';
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Votre choix sur les cookies');
     d.innerHTML =
-      '<p><b>Cookies de mesure et publicitaires</b><br>Avec votre accord, nous mesurons les visites et nos publicités (Google, Meta, TikTok). Refuser ne change rien à votre visite. <a href="/confidentialite.html#cookies">En savoir plus</a></p>' +
+      '<p>Cookies de mesure et de publicité (Google, Meta, TikTok), seulement si vous acceptez. <a href="/confidentialite.html#cookies">En savoir plus</a></p>' +
       '<div class="r"><button type="button" class="n" data-c="0">Refuser</button><button type="button" data-c="1">Accepter</button></div>';
     d.addEventListener('click', function (e) {
       var v = e.target.getAttribute && e.target.getAttribute('data-c');
